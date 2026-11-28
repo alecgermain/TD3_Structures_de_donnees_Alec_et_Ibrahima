@@ -15,9 +15,9 @@ int main(int argc, char *argv[]) {
     {
         std::cout << "Impossible de l'ouvrir\n";
     }
-
+  
     else
     {
-        std::cout << "Ouvert\n";
+        std::cou t << "Ouvert\n";
     }
 }
