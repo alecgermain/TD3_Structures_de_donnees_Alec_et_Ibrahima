@@ -12,8 +12,10 @@ class PlateauDeJeu {
     imo : un vecteur (ou autre structure de données) de planetes et un vecteur (ou autre structure de données) de vaisseaux
     */
     std::vector<Vaisseau> vaisseaux;
-    std::vector<Planete> planetes;
-    std::vector<std::string> conflits; //faut stocker les conflits d'une manière ou d'une autre parce qu'on doit les afficher avec la méthode afficherPlanetesVaisseauxConflits, pourrait être une map mais ça occuperait plus d'espace nan ?
+    std::vector<Planete> planetes; //en fait pas besoin ? on peut utiliser le vecteur de listes d'adjacence de graphe ?? Pour l'instant on va continuer comme ça
+    std::string conflits;
+    Graphe<Planete> grapheDePlanetes;
+    // std::vector<std::string> conflits; //faut stocker les conflits d'une manière ou d'une autre parce qu'on doit les afficher avec la méthode afficherPlanetesVaisseauxConflits, pourrait être une map mais ça occuperait plus d'espace nan ?
     void ajouterVaisseau(const Vaisseau& nouveauVaisseau); //en privé car sera seulement utilisé par chargerVaisseaux
     void ajouterPlanete(const Planete& nouvellePlanete); //en privé car sera seulement utilisé par chargerPlanetes
 
@@ -25,10 +27,10 @@ public:
     bool existeChemin(const std::string& vaisseau, const std::string& planete1, const std::string& planete2); //j'ai l'impression que pour cette méthode là on pourrait ne pas passer par PlateauDeJeu et donc passer du main à graphe directement.
     //s'il y a un conflit on ne considère pu ça comme une route ?
     void afficherCheminPlusCourt(const std::string& vaisseau, const std::string& planete1,
-        const std::string& planete2, std::fstream& os);
+        const std::string& planete2, std::fstream& os) const;
     void afficherCheminMoinsDispendieux(const std::string& vaisseau, const std::string& planete1,
-        const std::string& planete2, std::fstream& os);
+        const std::string& planete2, std::fstream& os) const;
     void appliquerConflit(const std::string& nation1, const std::string& nation2);
     void afficherSecteurs(const std::string& vaisseau, std::fstream& os) const;
-    void afficherPlanetesVaisseauxConflits(); //pourrait aussi etre appelée afficherTout()
+    void afficherPlanetesVaisseauxConflits() const; //pourrait aussi etre appelée afficherTout()
 };
