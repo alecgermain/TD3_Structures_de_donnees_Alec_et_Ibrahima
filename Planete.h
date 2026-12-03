@@ -13,6 +13,6 @@ class Planete {
     float PrixEssenceParDistance;
 public:
     Planete(const std::string& np, float x, float y, int p, const std::string& n, float pe);
-    ~Planete(); // en fait je pense pas qu'il faudra modifier le destructeur de base
+    ~Planete() = default; // en fait je pense pas qu'il faudra modifier le destructeur de base
     void afficherInfos() const; //pourrait aussi etre un string qui est retourné
 };

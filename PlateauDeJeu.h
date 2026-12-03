@@ -1,15 +1,18 @@
 
 #pragma once
-#include "Planete.h" //à revérifier
-#include "Vaisseau.h" //à revérifier
-#include "Graphe.h" //à revérifier
+#include "Planete.h" //dépend si déjà inclut dans graphe
+#include "Vaisseau.h" //à revérifier, peut-être inclut dans graphe mais jpense pas
+#include "Graphe.h" //à revérifier, très surement que oui
 #include <fstream>
+#include <vector> //dépend si déjà inclut dans graphe
 
 class PlateauDeJeu {
     /*
     attributs...
     imo : un vecteur (ou autre structure de données) de planetes et un vecteur (ou autre structure de données) de vaisseaux
     */
+    std::vector<Vaisseau> vaisseaux;
+    std::vector<Planete> planetes;
     void ajouterVaisseau(const Vaisseau& nouveauVaisseau); //en privé car sera seulement utilisé par chargerVaisseaux
     void ajouterPlanete(const Planete& nouvellePlanete); //en privé car sera seulement utilisé par chargerPlanetes
 
@@ -25,6 +28,6 @@ public:
     void afficherCheminMoinsDispendieux(const std::string& vaisseau, const std::string& planete1,
         const std::string& planete2, std::fstream& os);
     void appliquerConflit(const std::string& nation1, const std::string& nation2);
-    void afficherSecteurs(const std::string& vaisseau, std::fstream& os);
+    void afficherSecteurs(const std::string& vaisseau, std::fstream& os) const;
     void afficherPlanetesVaisseauxConflits(); //pourrait aussi etre appelée afficherTout()
 };
