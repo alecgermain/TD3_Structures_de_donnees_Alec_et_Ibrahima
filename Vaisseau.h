@@ -10,5 +10,7 @@ class Vaisseau { // à voir si on fait pas une structure à la place d'une class
 public:
     Vaisseau(const std::string& nm, float cc);
     ~Vaisseau() = default; // en fait je pense pas qu'il faudra modifier le destructeur de base
+    const std::string& getNomModele() const;
+    float getCapaciteCarburant() const;
     void afficherInfos() const; //pourrait aussi etre un string qui est retourné
 };

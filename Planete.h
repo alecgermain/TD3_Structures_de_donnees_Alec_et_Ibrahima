@@ -14,5 +14,8 @@ class Planete {
 public:
     Planete(const std::string& np, float x, float y, int p, const std::string& n, float pe);
     ~Planete() = default; // en fait je pense pas qu'il faudra modifier le destructeur de base
+    const std::string& getNomPlanete() const;
+    float getX() const;
+    float getY() const;
     void afficherInfos() const; //pourrait aussi etre un string qui est retourné
 };

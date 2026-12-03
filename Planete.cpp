@@ -5,6 +5,18 @@
 Planete::Planete(const std::string& np, float x, float y, int p, const std::string& n, float pe) : NomPlanete(np),
     X(x), Y(y), Population(p), Nation(n), PrixEssenceParDistance(pe) {}
 
+const std::string& Planete::getNomPlanete() const {
+    return NomPlanete;
+}
+
+float Planete::getX() const {
+    return X;
+}
+
+float Planete::getY() const {
+    return Y;
+}
+
 void Planete::afficherInfos() const {
     std::cout << "Planète : " << NomPlanete << "\nCoordonnées : " << X << ", " << Y << "\nPopulation : " << Population
     << "\nNation : " << Nation << "Prix de l'essence par unité de distance : " << PrixEssenceParDistance << "\n";

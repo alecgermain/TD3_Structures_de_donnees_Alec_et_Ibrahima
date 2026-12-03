@@ -13,6 +13,7 @@ class PlateauDeJeu {
     */
     std::vector<Vaisseau> vaisseaux;
     std::vector<Planete> planetes;
+    std::vector<std::string> conflits; //faut stocker les conflits d'une manière ou d'une autre parce qu'on doit les afficher avec la méthode afficherPlanetesVaisseauxConflits, pourrait être une map mais ça occuperait plus d'espace nan ?
     void ajouterVaisseau(const Vaisseau& nouveauVaisseau); //en privé car sera seulement utilisé par chargerVaisseaux
     void ajouterPlanete(const Planete& nouvellePlanete); //en privé car sera seulement utilisé par chargerPlanetes
 
@@ -21,7 +22,7 @@ public:
     ~PlateauDeJeu(); //ça aussi ça dépend des attributs
     void chargerPlanetes(std::ifstream& is);
     void chargerVaisseaux(std::ifstream& is);
-    bool existeChemin(const std::string& vaisseau, const std::string& planete1, const std::string& planete2); //ou trouverChemin
+    bool existeChemin(const std::string& vaisseau, const std::string& planete1, const std::string& planete2); //j'ai l'impression que pour cette méthode là on pourrait ne pas passer par PlateauDeJeu et donc passer du main à graphe directement.
     //s'il y a un conflit on ne considère pu ça comme une route ?
     void afficherCheminPlusCourt(const std::string& vaisseau, const std::string& planete1,
         const std::string& planete2, std::fstream& os);

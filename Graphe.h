@@ -36,6 +36,7 @@ struct ListeChainee {
 template <typename Element>
 class Graphe {
     std::vector<ListeChainee<Element>*> ListesAdjacence;
+    std::vector<Element> ElementsMarques; //voir si on l'utilise, irait avec marquerElement et enlevermarques si c'est le cas. En vrai jpense que juste on va trouver un moyen de marquer localement à chaque méthode.
 public:
     Graphe() = default;
     ~Graphe() {
@@ -46,5 +47,23 @@ public:
     void ajouterElement(const Element& nouvelElement) {
         //faut faire une nouvelle liste d'adjacence ou la tete est ce nouvel element + il faut l'ajouter à
         //la fin de toutes les listes d'adjacence des elements qui vont etre adjacent à ce nouvel element.
+    }
+    void marquerElement(const Element& nouvelElement) { //la job de ses deux fonctions pourrait être faite dans les fonctions directement, voir ce qui est mieux
+
+    }
+    void enlevermarques(const Element& nouvelElement) { //la job de ses deux fonctions pourrait être faite dans les fonctions directement, voir ce qui est mieux
+
+    }
+    bool existeChemin(const float carburantVaisseau, const Element& element1, const Element& element2) const { //méthode qui parcourt le graphe
+
+    }
+    const Element& CheminPlusCourt(const float carburantVaisseau, const Element& element1, const Element& element2) const { //méthode qui parcourt le graphe
+
+    }
+    const Element& CheminMoinsDispendieux(const float carburantVaisseau, const Element& element1, const Element& element2) const { //méthode qui parcourt le graphe
+
+    }
+    void methodeDesSecteurs() { //à renommer et implémenter, pour l'instant jsp trop
+
     }
 };
