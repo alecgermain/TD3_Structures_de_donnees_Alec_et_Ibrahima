@@ -27,6 +27,7 @@ int main(int argc, char *argv[])
 
     PlateauDeJeu plateau;
     std::string ligne;
+    std::string fichierSortie;
 
     while (std::getline(fichier, ligne))
     {
@@ -82,4 +83,69 @@ int main(int argc, char *argv[])
                 plateau.chargerVaisseaux(fichierVaisseaux);
             }
         }
+        if (operation == "?2")
+        {
+            flux >> fichierSortie;
+            if (!fichierSortie.empty())
+            {
+                std::fstream sortie(fichierSortie, std::ios::out);
+                if (!sortie)
+                {
+                    std::cout << "Erreur : impossible de créer le fichier de sortie.\n";
+                }
+
+                else
+                {
+                    plateau.afficherCheminPlusCourt(parametre, source, destination, sortie);
+                }
+            }
+        }
+
+        else if (operation == "?3")
+        {
+            flux >> fichierSortie;
+            if (!fichierSortie.empty())
+            {
+                std::fstream sortie(fichierSortie, std::ios::out);
+
+                if (!sortie)
+                {
+                    std::cout << "Erreur d'ouverture du fichier.\n";
+                }
+                else
+                {
+                   plateau.afficherCheminMoinsDispendieux(parametre, source, destination, sortie);
+                }
+            }
+
+        }
+
+        if (operation == "/")
+        {
+            std::string nation1;
+            std::string nation2;
+            flux >> nation1 >> nation2 ;
+            plateau.appliquerConflit ( nation1 , nation2);
+        }
+
+        else if (operation == "!S")
+        {
+            flux >> fichierSortie;
+            if (!fichierSortie.empty())
+            {
+                  std::fstream sortie(fichierSortie, std::ios::out);
+
+                if (!sortie)
+                {
+                    std::cout << "Erreur d'ouverture du fichier.\n";
+                }
+                else
+                {
+                   plateau.afficherSecteurs(parametre , sortie);
+                }
+            }
+            
+        }
+        
+        
     }
