@@ -17,5 +17,6 @@ public:
     const std::string& getNomPlanete() const;
     float getX() const;
     float getY() const;
+    bool operator==(const Planete& planeteComparaison) const;
     void afficherInfos() const; //pourrait aussi etre un string qui est retourné
 };

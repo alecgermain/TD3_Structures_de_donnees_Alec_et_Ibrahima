@@ -1,6 +1,7 @@
 
 #pragma once
 #include <vector>
+#include <queue>
 
 template <typename Element> //dans le contexte de notre travail, les elements vont toujours etre des planetes je crois
 struct NoeudListeChainee {
@@ -58,6 +59,7 @@ struct ListeChainee {
 };
 
 //A mettre dans le README : choix de parcours en profondeur (DFS), car utilisation d'un vecteur pour regrouper les elements marques et dans l'utilisation d'un vecteur, la suppression ou l'ajout a la fin est de complexite constante, alors que l'ajout ou la suppression au debut est de complexite O(n). Evidemment, la recherche en profondeur utilise une pile (Last in first out) alors que la recherche en largeur aurait impliquee l'utilisation d'une file (First in first out). L'utilisation d'une pile permet de remplir le vecteur en O(1) et le vider en O(n), alors que l'utilisation d'une file nous permettrait quand meme de le remplir en O(1), mais de le vider en O(n^2). (A revoir)
+//en fait je crois que liste d'adjacence = plus facile de faire recherche en longueur et matrice d'adjacence = bien pour faire recherche en largeur, alors j'ai l'impression que c mieux de tenter recherche en largeur legit. Aussi en relisant g l'impression que c'est de la bullshit ce que j'ai ecrit en haut. ca a pas rapport nan ?
 template <typename Element>
 class Graphe {
     std::vector<ListeChainee<Element>> ListesAdjacence;
@@ -65,7 +67,7 @@ class Graphe {
     bool estMarque(const Element& ElementMarque) {
         // for (/*const*/ Element* element : ElementsMarques) {
         for (const Element* element : ElementMarque) {
-            if (ElementMarque == element) {
+            if (ElementMarque == *element) {
                 return true;
             }
         }
@@ -83,7 +85,7 @@ class Graphe {
                 listeElements.courant = listeElements.tete;
                 while (listeElements.queue != listeElements.courant) {
                     listeElements.courant = listeElements.courant->suivant;
-                    if (estMarque(listeElements.courant)) {
+                    if (estMarque(listeElements.courant->element)) {
                         return false;
                     }
                 }
@@ -132,7 +134,27 @@ public:
     }
     bool existeChemin(const float carburantVaisseau, const Element& element1, const Element& element2) /*const*/ { //le const depend si on modifie ElementsMarques ou si on le modifie pas
         enleverMarques();
-        //...
+        std::queue<Element> file; //file d'element ou de pointeur vers des elements ? a determiner
+        file.push(element1);
+        marquerElement(element1);
+        while (!file.empty()) {
+
+        }
+
+        
+        // //action(s) de prévisite :
+        // //if... jsp ce que je fais la
+        // //fin action(s) de prévisite
+        // marquerElement(element1);
+        // for (/*Edge w = G.firstEdge(v); G.isEdge(w); w = G.next(w)*/) {
+        //     if () {
+        //
+        //         existeChemin(const float carburantVaisseau, const Element& element1, const Element& element2)
+        //     }
+        // }
+        // //j'imagine utilisation de sommetsAdjacentsVisites
+        // //action(s) de postvisite...
+        // //fin action(s) de postvisite
     }
     const Element& CheminPlusCourt(const float carburantVaisseau, const Element& element1, const Element& element2) /*const*/ { //le const depend si on modifie ElementsMarques ou si on le modifie pas
         enleverMarques();
