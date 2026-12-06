@@ -36,8 +36,23 @@ struct ListeChainee {
             delete courant;
         }
     }
-    void ajouterElement(const Element& element) {
-        queue = queue->suivant = new NoeudListeChainee<Element>(element);
+    void ajouterElement(const Element& nouvelElement) {
+        queue = queue->suivant = new NoeudListeChainee<Element>(nouvelElement);
+    }
+    void supprimerElement(const Element& elementASupprimer) {
+        courant = tete;
+        while (courant->suivant != queue) {
+            if (courant->suivant->element == elementASupprimer) {
+                courant->suivant = courant->suivant->suivant;
+                delete courant->suivant;
+            }
+            courant = courant->suivant;
+        }
+        if (/*courant->suivant == queue && */courant->suivant->element == elementASupprimer) {
+            // NoeudListeChainee<Element> temp =
+            queue = courant;
+            delete courant->suivant;
+        }
     }
     //besoin d'autre chose ?
 };
@@ -64,7 +79,7 @@ class Graphe {
     }
     bool sommetsAdjacentsVisites(const Element& sommetCandidat) const {
         for (ListeChainee<Element>& listeElements : ListesAdjacence) {
-            if (listeElements.tete->suivant == sommetCandidat.tete->suivant) {
+            if (listeElements.tete->suivant->element == sommetCandidat) {
                 listeElements.courant = listeElements.tete;
                 while (listeElements.queue != listeElements.courant) {
                     listeElements.courant = listeElements.courant->suivant;
@@ -79,12 +94,31 @@ class Graphe {
                      "une erreur de code (a but de deboguage uniquement)\n";
         return false;
     }
+    void marquerElement(const Element& ElementAMarquer) { //la job de ses deux fonctions pourrait être faite dans les fonctions directement, voir ce qui est mieux
+        if (!estMarque()) {
+            Element* ptrElementAMarquer = &ElementAMarquer;
+            ElementsMarques.push_back(ptrElementAMarquer);
+        }
+        //si l'element n'est pas deja dans le vecteur d'element marques : l'ajouter
+    }
+    void enleverMarques() { //la job de ses deux fonctions pourrait être faite dans les fonctions directement, voir ce qui est mieux
+        if (ElementsMarques.empty()) {
+            return;
+        }
+        // for (Element* element : ElementsMarques) {
+        for (int i = ElementsMarques.size() - 1; i >= 0; i--) {
+            delete ElementsMarques[i];
+            ElementsMarques.pop_back(); //complexite de O(1), mais comme on le fait n fois, complexite de O(n).
+        }
+        //si le vecteur d'element marques n'est pas vide : le vider
+    }
 public:
     Graphe() = default;
     ~Graphe() {
-        for (int i = 0; i < ListesAdjacence.size(); i++) {
-            delete ListesAdjacence[i];
+        for (int i = 0; i < ElementsMarques.size(); i++) {
+            delete ElementsMarques[i];
         }
+        //Normalement la destruction de ListesAdjacence se fait tres bien toute seule en appelant pour chaque element du vecteur le ~ListeChainee() que j'ai implemente.
     }
     void ajouterElement(const Element& nouvelElement) {
         ListeChainee<Element> nouvelleListeAdjacence = ListeChainee<Element>();
@@ -96,25 +130,43 @@ public:
         //faut faire une nouvelle liste d'adjacence ou la tete est ce nouvel element
         //Il faut l'ajouter à la fin de toutes les listes d'adjacence des elements qui vont etre adjacent à ce nouvel element. Normalement puisqu'il y a pas de conflit avec le nouvel element, il y a pas d'element au moment de l'ajout qui n'est pas adjacent au nouvel element.
     }
-    void marquerElement(const Element& ElementAMarquer) { //la job de ses deux fonctions pourrait être faite dans les fonctions directement, voir ce qui est mieux
-        //si l'element n'est pas deja dans le vecteur d'element marques : l'ajouter
-    }
-    void enleverMarques() { //la job de ses deux fonctions pourrait être faite dans les fonctions directement, voir ce qui est mieux
-        //si le vecteur d'element marques n'est pas vide : le vider
-    }
     bool existeChemin(const float carburantVaisseau, const Element& element1, const Element& element2) /*const*/ { //le const depend si on modifie ElementsMarques ou si on le modifie pas
         enleverMarques();
+        //...
     }
     const Element& CheminPlusCourt(const float carburantVaisseau, const Element& element1, const Element& element2) /*const*/ { //le const depend si on modifie ElementsMarques ou si on le modifie pas
         enleverMarques();
+        //...
     }
     const Element& CheminMoinsDispendieux(const float carburantVaisseau, const Element& element1, const Element& element2) /*const*/ { //le const depend si on modifie ElementsMarques ou si on le modifie pas
         enleverMarques();
+        //...
     }
     void nouveauConflit(const Element& element1, const Element& element2) /*const*/{ //verifier si on peut vrm mettre const quand on modifie pas le vecteur de liste d'adjacence mais on modifie l'interieur des elements du vecteur de listes d'adjacence
-
+        for (ListeChainee<Element>& listeElements : ListesAdjacence) {
+            if (listeElements.tete->suivant->element == element1) {
+                listeElements.courant = listeElements.tete->suivant->suivant;
+                while (listeElements.queue != listeElements.courant) {
+                    if (listeElements.courant->element == element2) {
+                        listeElements.supprimerElement(listeElements.courant->element);
+                    }
+                    listeElements.courant = listeElements.courant->suivant;
+                }
+            }
+            if (listeElements.tete->suivant->element == element2) {
+                listeElements.courant = listeElements.tete->suivant->suivant;
+                while (listeElements.queue != listeElements.courant) {
+                    if (listeElements.courant->element == element1) {
+                        listeElements.supprimerElement(listeElements.courant->element);
+                    }
+                    listeElements.courant = listeElements.courant->suivant;
+                }
+            }
+        }
+        //parcours les listes d'adjacence et quand la tete est la meme que la tete d'un des element : verifier si l'autre
+        //element est la et si oui l'enlever de la liste
     }
     void methodeDesSecteurs() { //à renommer et implémenter, pour l'instant jsp trop
-
+        //...
     }
 };
