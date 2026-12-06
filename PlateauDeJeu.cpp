@@ -37,8 +37,9 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string& vaisseau, c
 }
 
 void PlateauDeJeu::appliquerConflit(const std::string& nation1, const std::string& nation2) {
-    conflits += nation1 + " et " + nation2 + "\n";
+    //verifier si les nations sont bien correspondantes a des planetes du jeu
     //partie des changements dans le graphe...
+    conflits += nation1 + " et " + nation2 + "\n";
 }
 
 void PlateauDeJeu::afficherSecteurs(const std::string& vaisseau, std::fstream& os) const {

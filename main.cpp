@@ -4,8 +4,7 @@
 #include <string>
 #include "PlateauDeJeu.h" //à revérifier
 
-int main(int argc, char *argv[])
-{
+int main(int argc, char *argv[]) {
     if (argc < 2)
     {
         std::cout << "Erreur : fichier de transactions manquant.\n";
@@ -19,11 +18,7 @@ int main(int argc, char *argv[])
         std::cout << "Impossible de l'ouvrir\n";
         return 1;
     }
-
-    else
-    {
         std::cout << "Ouvert\n";
-    }
 
     PlateauDeJeu plateau;
     std::string ligne;
@@ -61,11 +56,7 @@ int main(int argc, char *argv[])
                 std::cout << "Impossible d'ouvrir " << parametre << "\n";
                 return 1;
             }
-
-            else
-            {
-                plateau.chargerPlanetes(fichierPlanetes);
-            }
+            plateau.chargerPlanetes(fichierPlanetes);
         }
 
         else if (operation == "#V")
@@ -77,11 +68,7 @@ int main(int argc, char *argv[])
                 std::cout << "Impossible d'ouvrir " << parametre << "\n";
                 return 1;
             }
-
-            else
-            {
-                plateau.chargerVaisseaux(fichierVaisseaux);
-            }
+            plateau.chargerVaisseaux(fichierVaisseaux);
         }
         if (operation == "?2")
         {
@@ -114,7 +101,7 @@ int main(int argc, char *argv[])
                 }
                 else
                 {
-                   plateau.afficherCheminMoinsDispendieux(parametre, source, destination, sortie);
+                    plateau.afficherCheminMoinsDispendieux(parametre, source, destination, sortie);
                 }
             }
 
@@ -125,7 +112,7 @@ int main(int argc, char *argv[])
             std::string nation1;
             std::string nation2;
             flux >> nation1 >> nation2 ;
-            plateau.appliquerConflit ( nation1 , nation2);
+            plateau.appliquerConflit (nation1 , nation2);
         }
 
         else if (operation == "!S")
@@ -133,7 +120,7 @@ int main(int argc, char *argv[])
             flux >> fichierSortie;
             if (!fichierSortie.empty())
             {
-                  std::fstream sortie(fichierSortie, std::ios::out);
+                std::fstream sortie(fichierSortie, std::ios::out);
 
                 if (!sortie)
                 {
@@ -141,11 +128,9 @@ int main(int argc, char *argv[])
                 }
                 else
                 {
-                   plateau.afficherSecteurs(parametre , sortie);
+                    plateau.afficherSecteurs(parametre , sortie);
                 }
             }
-            
         }
-        
-        
     }
+}
