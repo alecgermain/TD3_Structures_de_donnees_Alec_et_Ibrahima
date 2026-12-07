@@ -5,13 +5,14 @@
 
 template <typename Element> //dans le contexte de notre travail, les elements vont toujours etre des planetes je crois
 struct NoeudListeChainee {
-    Element element;
+    Element element; //faut créer explicitement element (avec le constructeur)
     NoeudListeChainee *suivant;
     //on aura surement besoin de juste un des deux constructeurs mais pour l'instant je mets les deux.
     NoeudListeChainee(const Element &infoElement, NoeudListeChainee *noeudSuivant = nullptr) : element(infoElement),
         suivant(noeudSuivant) {}
     NoeudListeChainee(NoeudListeChainee *noeudSuivant = nullptr) : suivant(noeudSuivant) {}
     NoeudListeChainee(const NoeudListeChainee& noeudCopy) = delete; //Eviter la copie des noeuds evite beaucoup de problemes potentiels.
+    //Pas besoin de destructeur ?
 };
 
 template <typename Element> //le template est utilisé de la même manière que dans la structure des noeuds, pour garder l'aspect générique de la structure.
@@ -56,6 +57,14 @@ struct ListeChainee {
         }
     }
     //besoin d'autre chose ?
+};
+
+template <typename Element>
+struct Arrete {
+    Element element1;  // NoeudListeChainee<Element> noeudElement1;
+    Element element2;  // NoeudListeChainee<Element> noeudElement2;
+    Arrete(const Element& premierElement, const Element& deuxiemeElement) :  // Arrete(const NoeudListeChainee<Element>& premierNoeudElement, const NoeudListeChainee<Element>& deuxiemeNoeudElement) :
+        element1(premierElement), element2(deuxiemeElement) {}  //      noeudElement1(premierNoeudElement), noeudElement2(deuxiemeNoeudElement) {}
 };
 
 //A mettre dans le README : choix de parcours en profondeur (DFS), car utilisation d'un vecteur pour regrouper les elements marques et dans l'utilisation d'un vecteur, la suppression ou l'ajout a la fin est de complexite constante, alors que l'ajout ou la suppression au debut est de complexite O(n). Evidemment, la recherche en profondeur utilise une pile (Last in first out) alors que la recherche en largeur aurait impliquee l'utilisation d'une file (First in first out). L'utilisation d'une pile permet de remplir le vecteur en O(1) et le vider en O(n), alors que l'utilisation d'une file nous permettrait quand meme de le remplir en O(1), mais de le vider en O(n^2). (A revoir)
@@ -114,6 +123,23 @@ class Graphe {
         }
         //si le vecteur d'element marques n'est pas vide : le vider
     }
+    /*
+     * Les prochaines methodes privees servent à faire des actions sur les arretes pour parcourir le graphe
+     */
+    Arrete<Element>& premiereArrete(const Element& elementTraite) const {
+        for (ListeChainee<Element>& listeElements : ListesAdjacence) {
+            if (listeElements.tete->suivant->element == elementTraite) {
+                return Arrete<Element>(listeElements.tete->suivant->element,
+                    listeElements.tete->suivant->suivant->element);
+            }
+        }
+    }
+    bool estArrete(const Arrete<Element>& arreteTraitee) const {
+        if (arrete)
+    }
+    Arrete<Element>& prochaineArrete(Arrete<Element>) const {
+
+    }
 public:
     Graphe() = default;
     ~Graphe() {
@@ -138,7 +164,15 @@ public:
         file.push(element1);
         marquerElement(element1);
         while (!file.empty()) {
-
+            Element& elementRetire = file.pop(); //pas sur du &
+            //action(s) de prévisite
+            for (NoeudListeChainee<Element>& noeudCourant =  ; ; elementCourant = ) {
+                if (!estMarque(/*...*/)) {
+                    marquerElement(/*...*/); //tous les /*...*/ sont le mm element
+                    file.push(/*...*/);
+                }
+            }
+            //action(s) de postvisite
         }
 
         

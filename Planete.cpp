@@ -2,6 +2,8 @@
 #include "Planete.h"
 
 
+Planete::Planete() : NomPlanete(""), X(std::nullopt), Y(std::nullopt), Population(0), Nation(""), PrixEssenceParDistance(0.0) {}
+
 Planete::Planete(const std::string& np, float x, float y, int p, const std::string& n, float pe) : NomPlanete(np),
     X(x), Y(y), Population(p), Nation(n), PrixEssenceParDistance(pe) {}
 
@@ -9,11 +11,11 @@ const std::string& Planete::getNomPlanete() const {
     return NomPlanete;
 }
 
-float Planete::getX() const {
+std::optional<float> Planete::getX() const {
     return X;
 }
 
-float Planete::getY() const {
+std::optional<float> Planete::getY() const {
     return Y;
 }
 
