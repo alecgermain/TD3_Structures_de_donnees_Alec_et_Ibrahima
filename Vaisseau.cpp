@@ -2,6 +2,8 @@
 #include "Vaisseau.h"
 
 
+Vaisseau::Vaisseau() : NomModele(""), CapaciteCarburant(0.0) {}
+
 Vaisseau::Vaisseau(const std::string& nm, float cc) : NomModele(nm), CapaciteCarburant(cc) {}
 
 const std::string& Vaisseau::getNomModele() const {
@@ -10,6 +12,13 @@ const std::string& Vaisseau::getNomModele() const {
 
 float Vaisseau::getCapaciteCarburant() const {
     return CapaciteCarburant;
+}
+
+bool Vaisseau::operator==(const Vaisseau& vaisseauComparaison) const {
+    if (NomModele == vaisseauComparaison.getNomModele() && CapaciteCarburant == vaisseauComparaison.getCapaciteCarburant()) {
+        return true;
+    }
+    return false;
 }
 
 void Vaisseau::afficherInfos() const {

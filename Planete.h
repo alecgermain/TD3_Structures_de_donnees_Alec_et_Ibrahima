@@ -13,12 +13,12 @@ class Planete {
     std::string Nation;
     float PrixEssenceParDistance; //Pour PrixEssenceParDistance, pas besoin d'utiliser std::optional car c'est plus logique d'utiliser la valeur nulle de base (0,0) dans ce contexte.
 public:
-    explicit Planete(); //Planete que l'on defini comme NULL, permet de gérer les cas particulier. Déclaré explicit pour éviter que le constructeur soit utilisé involontairement quelque part dans le code.
+    explicit Planete(); //Planete que l'on defini comme NULL, permet de gérer les cas particuliers. Déclaré explicit pour éviter que le constructeur soit utilisé involontairement quelque part dans le code.
     Planete(const std::string& np, float x, float y, int p, const std::string& n, float pe);
     ~Planete() = default; // en fait je pense pas qu'il faudra modifier le destructeur de base
     const std::string& getNomPlanete() const;
-    std::optional<float> getX() const;
-    std::optional<float> getY() const;
+    const std::optional<float>& getX() const;
+    const std::optional<float>& getY() const;
     bool operator==(const Planete& planeteComparaison) const;
     void afficherInfos() const; //pourrait aussi etre un string qui est retourné
 };

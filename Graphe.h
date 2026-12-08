@@ -65,6 +65,7 @@ template <typename Element>
 struct Arete {
     Element element1;  // NoeudListeChainee<Element> noeudElement1;
     Element element2;  // NoeudListeChainee<Element> noeudElement2;
+    Arete() : element1(), element2() {}
     Arete(const Element& premierElement, const Element& deuxiemeElement) :  // Arete(const NoeudListeChainee<Element>& premierNoeudElement, const NoeudListeChainee<Element>& deuxiemeNoeudElement) :
         element1(premierElement), element2(deuxiemeElement) {}  //      noeudElement1(premierNoeudElement), noeudElement2(deuxiemeNoeudElement) {}
     //Est-ce qu'il faut traiter le fait qu'une arete peut etre dans les deux sens et rester la mm arete (element 1 -> element2 est la mm chose que element2 -> element1) et si oui est-ce qu'il faut le faire ici
@@ -96,7 +97,7 @@ public:
     }
     bool estMarque(const Element& ElementMarque) {
         // for (/*const*/ Element* element : ElementsMarques) {
-        for (const Element* element : ElementMarque) {
+        for (const Element* element : ElementsMarques) {
             if (ElementMarque == *element) {
                 return true;
             }
@@ -147,18 +148,18 @@ public:
     /*
      * Les prochaines methodes privees servent à faire des actions sur les aretes pour parcourir le graphe
      */
-    Arete<Element>& premiereArete(const Element& elementTraite) const {
-        for (ListeChainee<Element>& listeElements : ListesAdjacence) {
+    const Arete<Element>& premiereArete(const Element& elementTraite) const {
+        for (const ListeChainee<Element>& listeElements : ListesAdjacence) {
             if (listeElements.tete->suivant->element == elementTraite) {
                 return Arete<Element>(listeElements.tete->suivant->element,
                     listeElements.tete->suivant->suivant->element);
             }
         }
         std::cout << "T'es dans premiereArete. T'es pas du tout sense te rendre ici dans le code, y'a une erreur qqpart dans le parcourt du graphe.."; //faire en sorte que si on se rend ici ya un return de qqchose pareil
-        return Element(); //Element que nous avons defini comme NULL, sensé causer une erreur plus loin.
+        return Arete<Element>(); //Arete d'elements que nous avons defini comme NULL, sensé causer une erreur plus loin.
     }
     bool estArete(const Arete<Element>& areteTraitee) const {
-        for (ListeChainee<Element>& listeElements : ListesAdjacence) {
+        for (ListeChainee<Element> listeElements : ListesAdjacence) {
             if (listeElements.tete->suivant->element == areteTraitee.element1) {
                 listeElements.courant = listeElements.tete->suivant;
                 while (listeElements.courant != nullptr) { //je pense que ca marche pcq le cas ou courant == nullptr est apres etre passe dans la queue car queue->suivant = nullptr. Version precedente while (listeElements.queue != listeElements.courant) {
@@ -171,8 +172,8 @@ public:
         }
         return false;
     }
-    Arete<Element>& prochaineArete(Arete<Element> areteActuelle) const {
-        for (ListeChainee<Element>& listeElements : ListesAdjacence) {
+    const Arete<Element>& prochaineArete(Arete<Element> areteActuelle) const {
+        for (ListeChainee<Element> listeElements : ListesAdjacence) {
             if (listeElements.tete->suivant->element == areteActuelle.element1) {
                 listeElements.courant = listeElements.tete->suivant;
                 while (listeElements.courant != nullptr) {
@@ -185,7 +186,7 @@ public:
             }
         }
         std::cout << "T'es dans prochaineArete. T'es pas du tout sense te rendre ici dans le code, y'a une erreur qqpart dans le parcourt du graphe.."; //faire en sorte que si on se rend ici ya un return de qqchose pareil
-        return Element(); //Element que nous avons defini comme NULL, sensé causer une erreur plus loin.
+        return Arete<Element>(); //Arete d'elements que nous avons defini comme NULL, sensé causer une erreur plus loin.
     }
     bool existeChemin(const float carburantVaisseau, const Element& element1, const Element& element2) /*const*/ { //le const depend si on modifie ElementsMarques ou si on le modifie pas
         enleverMarques();
