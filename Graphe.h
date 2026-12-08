@@ -2,6 +2,8 @@
 #pragma once
 #include <vector>
 #include <queue>
+#include <cmath>
+
 
 template <typename Element> //dans le contexte de notre travail, les elements vont toujours etre des planetes je crois
 struct NoeudListeChainee {
@@ -60,19 +62,38 @@ struct ListeChainee {
 };
 
 template <typename Element>
-struct Arrete {
+struct Arete {
     Element element1;  // NoeudListeChainee<Element> noeudElement1;
     Element element2;  // NoeudListeChainee<Element> noeudElement2;
-    Arrete(const Element& premierElement, const Element& deuxiemeElement) :  // Arrete(const NoeudListeChainee<Element>& premierNoeudElement, const NoeudListeChainee<Element>& deuxiemeNoeudElement) :
+    Arete(const Element& premierElement, const Element& deuxiemeElement) :  // Arete(const NoeudListeChainee<Element>& premierNoeudElement, const NoeudListeChainee<Element>& deuxiemeNoeudElement) :
         element1(premierElement), element2(deuxiemeElement) {}  //      noeudElement1(premierNoeudElement), noeudElement2(deuxiemeNoeudElement) {}
+    //Est-ce qu'il faut traiter le fait qu'une arete peut etre dans les deux sens et rester la mm arete (element 1 -> element2 est la mm chose que element2 -> element1) et si oui est-ce qu'il faut le faire ici
 };
 
 //A mettre dans le README : choix de parcours en profondeur (DFS), car utilisation d'un vecteur pour regrouper les elements marques et dans l'utilisation d'un vecteur, la suppression ou l'ajout a la fin est de complexite constante, alors que l'ajout ou la suppression au debut est de complexite O(n). Evidemment, la recherche en profondeur utilise une pile (Last in first out) alors que la recherche en largeur aurait impliquee l'utilisation d'une file (First in first out). L'utilisation d'une pile permet de remplir le vecteur en O(1) et le vider en O(n), alors que l'utilisation d'une file nous permettrait quand meme de le remplir en O(1), mais de le vider en O(n^2). (A revoir)
 //en fait je crois que liste d'adjacence = plus facile de faire recherche en longueur et matrice d'adjacence = bien pour faire recherche en largeur, alors j'ai l'impression que c mieux de tenter recherche en largeur legit. Aussi en relisant g l'impression que c'est de la bullshit ce que j'ai ecrit en haut. ca a pas rapport nan ?
 template <typename Element>
-class Graphe {
+class Graphe { //a la toute fin, verifier quelle methodes devrait etre publiques et lesquelles devraient etre privees et modifier convenablement
     std::vector<ListeChainee<Element>> ListesAdjacence;
     std::vector<Element*> ElementsMarques; //voir si on l'utilise, irait avec marquerElement et enlevermarques si c'est le cas. En vrai jpense que juste on va trouver un moyen de marquer localement à chaque méthode.
+public:
+    Graphe() = default;
+    ~Graphe() {
+        for (int i = 0; i < ElementsMarques.size(); i++) {
+            delete ElementsMarques[i];
+        }
+        //Normalement la destruction de ListesAdjacence se fait tres bien toute seule en appelant pour chaque element du vecteur le ~ListeChainee() que j'ai implemente.
+    }
+    void ajouterElement(const Element& nouvelElement) {
+        ListeChainee<Element> nouvelleListeAdjacence = ListeChainee<Element>();
+        nouvelleListeAdjacence.ajouterElement(nouvelElement);
+        for (ListeChainee<Element>& listeElements : ListesAdjacence) {
+            nouvelleListeAdjacence.ajouterElement(listeElements.tete->suivant->element);
+            listeElements.ajouterElement(nouvelElement);
+        }
+        //faut faire une nouvelle liste d'adjacence ou la tete est ce nouvel element
+        //Il faut l'ajouter à la fin de toutes les listes d'adjacence des elements qui vont etre adjacent à ce nouvel element. Normalement puisqu'il y a pas de conflit avec le nouvel element, il y a pas d'element au moment de l'ajout qui n'est pas adjacent au nouvel element.
+    }
     bool estMarque(const Element& ElementMarque) {
         // for (/*const*/ Element* element : ElementsMarques) {
         for (const Element* element : ElementMarque) {
@@ -124,39 +145,47 @@ class Graphe {
         //si le vecteur d'element marques n'est pas vide : le vider
     }
     /*
-     * Les prochaines methodes privees servent à faire des actions sur les arretes pour parcourir le graphe
+     * Les prochaines methodes privees servent à faire des actions sur les aretes pour parcourir le graphe
      */
-    Arrete<Element>& premiereArrete(const Element& elementTraite) const {
+    Arete<Element>& premiereArete(const Element& elementTraite) const {
         for (ListeChainee<Element>& listeElements : ListesAdjacence) {
             if (listeElements.tete->suivant->element == elementTraite) {
-                return Arrete<Element>(listeElements.tete->suivant->element,
+                return Arete<Element>(listeElements.tete->suivant->element,
                     listeElements.tete->suivant->suivant->element);
             }
         }
+        std::cout << "T'es dans premiereArete. T'es pas du tout sense te rendre ici dans le code, y'a une erreur qqpart dans le parcourt du graphe.."; //faire en sorte que si on se rend ici ya un return de qqchose pareil
+        return Element(); //Element que nous avons defini comme NULL, sensé causer une erreur plus loin.
     }
-    bool estArrete(const Arrete<Element>& arreteTraitee) const {
-        if (arrete)
-    }
-    Arrete<Element>& prochaineArrete(Arrete<Element>) const {
-
-    }
-public:
-    Graphe() = default;
-    ~Graphe() {
-        for (int i = 0; i < ElementsMarques.size(); i++) {
-            delete ElementsMarques[i];
-        }
-        //Normalement la destruction de ListesAdjacence se fait tres bien toute seule en appelant pour chaque element du vecteur le ~ListeChainee() que j'ai implemente.
-    }
-    void ajouterElement(const Element& nouvelElement) {
-        ListeChainee<Element> nouvelleListeAdjacence = ListeChainee<Element>();
-        nouvelleListeAdjacence.ajouterElement(nouvelElement);
+    bool estArete(const Arete<Element>& areteTraitee) const {
         for (ListeChainee<Element>& listeElements : ListesAdjacence) {
-            nouvelleListeAdjacence.ajouterElement(listeElements.tete->suivant->element);
-            listeElements.ajouterElement(nouvelElement);
+            if (listeElements.tete->suivant->element == areteTraitee.element1) {
+                listeElements.courant = listeElements.tete->suivant;
+                while (listeElements.courant != nullptr) { //je pense que ca marche pcq le cas ou courant == nullptr est apres etre passe dans la queue car queue->suivant = nullptr. Version precedente while (listeElements.queue != listeElements.courant) {
+                    if (listeElements.courant->element == areteTraitee.element2) {
+                        return true;
+                    }
+                    listeElements.courant = listeElements.courant->suivant;
+                }
+            }
         }
-        //faut faire une nouvelle liste d'adjacence ou la tete est ce nouvel element
-        //Il faut l'ajouter à la fin de toutes les listes d'adjacence des elements qui vont etre adjacent à ce nouvel element. Normalement puisqu'il y a pas de conflit avec le nouvel element, il y a pas d'element au moment de l'ajout qui n'est pas adjacent au nouvel element.
+        return false;
+    }
+    Arete<Element>& prochaineArete(Arete<Element> areteActuelle) const {
+        for (ListeChainee<Element>& listeElements : ListesAdjacence) {
+            if (listeElements.tete->suivant->element == areteActuelle.element1) {
+                listeElements.courant = listeElements.tete->suivant;
+                while (listeElements.courant != nullptr) {
+                    if (listeElements.courant->element == areteActuelle.element2) {
+                        return Arete<Element>(listeElements.tete->suivant->element,
+                    listeElements.courant->suivant->element);
+                    }
+                    listeElements.courant = listeElements.courant->suivant;
+                }
+            }
+        }
+        std::cout << "T'es dans prochaineArete. T'es pas du tout sense te rendre ici dans le code, y'a une erreur qqpart dans le parcourt du graphe.."; //faire en sorte que si on se rend ici ya un return de qqchose pareil
+        return Element(); //Element que nous avons defini comme NULL, sensé causer une erreur plus loin.
     }
     bool existeChemin(const float carburantVaisseau, const Element& element1, const Element& element2) /*const*/ { //le const depend si on modifie ElementsMarques ou si on le modifie pas
         enleverMarques();
@@ -165,15 +194,20 @@ public:
         marquerElement(element1);
         while (!file.empty()) {
             Element& elementRetire = file.pop(); //pas sur du &
-            //action(s) de prévisite
-            for (NoeudListeChainee<Element>& noeudCourant =  ; ; elementCourant = ) {
-                if (!estMarque(/*...*/)) {
-                    marquerElement(/*...*/); //tous les /*...*/ sont le mm element
-                    file.push(/*...*/);
+            if (elementRetire == element2 && carburantVaisseau > (std::sqrt())) { //action(s) de prévisite
+                return true;
+            }
+            if
+            for (Arete<Element>& areteCourante = premiereArete(elementRetire); estArete(areteCourante);
+                areteCourante = prochaineArete(areteCourante)) {
+                if (!estMarque(areteCourante.element2)) {
+                    marquerElement(areteCourante.element2); //tous les /*...*/ sont le mm element
+                    file.push(areteCourante.element2);
                 }
             }
             //action(s) de postvisite
         }
+        return false;
 
         
         // //action(s) de prévisite :

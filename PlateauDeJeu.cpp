@@ -14,6 +14,15 @@ void PlateauDeJeu::ajouterPlanete(const Planete &nouvellePlanete)
     grapheDePlanetes.ajouterElement(nouvellePlanete);
 }
 
+const Planete& PlateauDeJeu::trouverPlanete(const Planete& planeteCherchee) const {
+    for (const Planete& planete : planetes) {
+        if (planete == planeteCherchee) {
+            return planete;
+        }
+    }
+    return Planete(); //Planete que nous avons definie comme NULL, sensé causer une erreur plus loin.
+}
+
 void PlateauDeJeu::chargerPlanetes(std::ifstream &is)
 {
     std::string ligne;
@@ -53,6 +62,28 @@ void PlateauDeJeu::chargerVaisseaux(std::ifstream &is)
 // j'ai l'impression que pour cette méthode là on pourrait ne pas passer par PlateauDeJeu et donc passer du main à graphe directement.
 bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &planete1, const std::string &planete2)
 {
+    const Planete& planeteDepart = trouverPlanete(planete1);
+    const Planete& planeteArrivee = trouverPlanete(planete2);
+    grapheDePlanetes.enleverMarques();
+    std::queue<Planete> file; //file d'element ou de pointeur vers des elements ? a determiner
+    file.push(planete1);
+    marquerElement(element1);
+    while (!file.empty()) {
+        Element& elementRetire = file.pop(); //pas sur du &
+        if (elementRetire == element2 && carburantVaisseau > (std::sqrt())) { //action(s) de prévisite
+            return true;
+        }
+        if
+        for (Arete<Element>& areteCourante = premiereArete(elementRetire); estArete(areteCourante);
+            areteCourante = prochaineArete(areteCourante)) {
+            if (!estMarque(areteCourante.element2)) {
+                marquerElement(areteCourante.element2); //tous les /*...*/ sont le mm element
+                file.push(areteCourante.element2);
+            }
+            }
+        //action(s) de postvisite
+    }
+    return false;
 }
 
 void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const std::string &planete1,
