@@ -107,9 +107,34 @@ bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &
 void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const std::string &planete1,
                                            const std::string &planete2, std::fstream &os) const
 {
-    int T[planetes.size()];
-    for (con)
-        std::numeric_limits<float>::max()
+    const Planete& planeteDepart = trouverPlanete(planete1);
+    const Planete& planeteArrivee = trouverPlanete(planete2);
+    Planete planeteNull = Planete();
+    const Vaisseau& vaisseauTrajet = trouverVaisseau(vaisseau);
+    Vaisseau vaisseauNull = Vaisseau();
+    if (planeteDepart == planeteNull || planeteArrivee == planeteNull || vaisseauTrajet == vaisseauNull) { //voudrait dire que trouverPlanete a pas trouve de planete du bon nom ou que trouverVaisseau a pas trouve de vaisseau du bon nom.
+        std::cout << "Une des planetes ou le vaisseau n'existe pas dans le plateau de jeu.\n";
+    }
+    //grapheDePlanetes.enleverMarques();
+
+    // ListeChainee<Planete> ListeCheminsOptimaux = ListeChainee<Planete>();
+    // ListeCheminsOptimaux.ajouterElement(planeteDepart);
+    std::vector<Planete> sommetsNonFixes = planetes;
+    std::vector<Planete> sommetsFixes;
+    float T[planetes.size()]; // Planete T[planetes.size()];
+    for (int i = 0; i < planetes.size(); i++) {
+        T[i] = std::numeric_limits<float>::max();
+    }
+    T[0] = 0.0;
+    while (sommetsNonFixes.empty()) { // ou while (sommetsFixes.size() < planetes.size()) {                      // for (int j = 0; j <= planetes.size(); j++) { //car le nombre de sommet a fixer est le nombre de sommets dans le vecteur de planetes
+        //choisir un sommet w non fixé tel que T[w] soit minimal :
+
+        for (int i = 0; i < planetes.size(); i++) {
+            if (planetes[i] < )
+        }
+        //supprimer w des sommets non fixés
+
+    }
 }
 
 void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, const std::string &planete1,
@@ -121,6 +146,26 @@ void PlateauDeJeu::appliquerConflit(const std::string &nation1, const std::strin
 {
     // verifier si les nations sont bien correspondantes a des planetes du jeu
     // partie des changements dans le graphe...
+    if (nation1 == nation2) {
+        std::cout << "Une nation ne peut pas etre en conflit avec elle-meme.\n";
+        return;
+    }
+    Planete planete1 = Planete();
+    Planete planete2 = Planete();
+    Planete planeteNull = Planete();
+    for (const Planete& planete : planetes) {
+        if (planete.getNation() == nation1) {
+            planete1 = planete;
+        }
+        if (planete.getNation() == nation2) {
+            planete2 = planete;
+        }
+    }
+    if (planete1 == planeteNull || planete2 == planeteNull) {
+        std::cout << "Une des deux ou les deux nations ne sont pas des nations reeles habitantes sur une ou des planetes du plateau de jeu.";
+        return;
+    }
+    grapheDePlanetes.nouveauConflit(planete1, planete2);
     conflits += nation1 + " et " + nation2 + "\n";
 }
 

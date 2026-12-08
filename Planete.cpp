@@ -11,12 +11,16 @@ const std::string& Planete::getNomPlanete() const {
     return NomPlanete;
 }
 
-std::optional<float> Planete::getX() const {
+const std::optional<float>& Planete::getX() const {
     return X;
 }
 
-std::optional<float> Planete::getY() const {
+const std::optional<float>& Planete::getY() const {
     return Y;
+}
+
+const std::string& Planete::getNation() const {
+    return Nation;
 }
 
 /*

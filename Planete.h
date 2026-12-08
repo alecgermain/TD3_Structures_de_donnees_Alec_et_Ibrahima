@@ -19,6 +19,7 @@ public:
     const std::string& getNomPlanete() const;
     const std::optional<float>& getX() const;
     const std::optional<float>& getY() const;
+    const std::string& getNation() const;
     bool operator==(const Planete& planeteComparaison) const;
     void afficherInfos() const; //pourrait aussi etre un string qui est retourné
 };
