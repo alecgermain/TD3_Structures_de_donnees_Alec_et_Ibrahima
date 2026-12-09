@@ -49,6 +49,7 @@ int main(int argc, char *argv[])
         else if (operation == "#P")
         {
             std::ifstream fichierPlanetes(parametre);
+            const std::string& nomFichierPlanetes = parametre;
 
             if (!fichierPlanetes)
             {
@@ -56,7 +57,7 @@ int main(int argc, char *argv[])
                 return 1;
             }
 
-            plateau.chargerPlanetes(fichierPlanetes);
+            plateau.chargerPlanetes(fichierPlanetes, nomFichierPlanetes);
         }
         else if (operation == "#V")
         {

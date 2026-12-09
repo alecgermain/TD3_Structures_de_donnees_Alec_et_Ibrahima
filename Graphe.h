@@ -14,6 +14,7 @@ struct NoeudListeChainee {
         suivant(noeudSuivant) {}
     NoeudListeChainee(NoeudListeChainee *noeudSuivant = nullptr) : suivant(noeudSuivant) {}
     NoeudListeChainee(const NoeudListeChainee& noeudCopy) = delete; //Eviter la copie des noeuds evite beaucoup de problemes potentiels.
+    NoeudListeChainee(const NoeudListeChainee&& noeudDeplacement) : element(std::move(noeudDeplacement.element)) //faire qqchose pour suivant ? {} // Cependant pertinent d'implementer un constructeur par deplacement pour pouvoir quand meme stocker des noeuds dans un vecteur avec push_back (push_back doit forcement utiliser un constructeur par copie ou un constructeur par deplacement)
     //Pas besoin de destructeur ?
 };
 
