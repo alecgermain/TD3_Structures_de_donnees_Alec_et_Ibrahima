@@ -14,22 +14,28 @@ void PlateauDeJeu::ajouterPlanete(const Planete &nouvellePlanete)
     grapheDePlanetes.ajouterElement(nouvellePlanete);
 }
 
-const Vaisseau& PlateauDeJeu::trouverVaisseau(const std::string& vaisseauCherche) const {
-    for (const Vaisseau& vaisseau : vaisseaux) {
-        if (vaisseau.getNomModele() == vaisseauCherche) {
+const Vaisseau &PlateauDeJeu::trouverVaisseau(const std::string &vaisseauCherche) const
+{
+    for (const Vaisseau &vaisseau : vaisseaux)
+    {
+        if (vaisseau.getNomModele() == vaisseauCherche)
+        {
             return vaisseau;
         }
     }
-    return Vaisseau(); //Planete que nous avons definie comme NULL, sensé causer une erreur plus loin.
+    return Vaisseau(); // Planete que nous avons definie comme NULL, sensé causer une erreur plus loin.
 }
 
-const Planete& PlateauDeJeu::trouverPlanete(const std::string& planeteCherchee) const {
-    for (const Planete& planete : planetes) {
-        if (planete.getNomPlanete() == planeteCherchee) {
+const Planete &PlateauDeJeu::trouverPlanete(const std::string &planeteCherchee) const
+{
+    for (const Planete &planete : planetes)
+    {
+        if (planete.getNomPlanete() == planeteCherchee)
+        {
             return planete;
         }
     }
-    return Planete(); //Planete que nous avons definie comme NULL, sensé causer une erreur plus loin.
+    return Planete(); // Planete que nous avons definie comme NULL, sensé causer une erreur plus loin.
 }
 
 void PlateauDeJeu::chargerPlanetes(std::ifstream &is)
@@ -71,41 +77,49 @@ void PlateauDeJeu::chargerVaisseaux(std::ifstream &is)
 // j'ai l'impression que pour cette méthode là on pourrait ne pas passer par PlateauDeJeu et donc passer du main à graphe directement.
 bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &planete1, const std::string &planete2)
 {
-    if (planete1 == planete2) {
+    if (planete1 == planete2)
+    {
         return true;
     }
-    const Planete& planeteDepart = trouverPlanete(planete1);
-    const Planete& planeteArrivee = trouverPlanete(planete2);
+    const Planete &planeteDepart = trouverPlanete(planete1);
+    const Planete &planeteArrivee = trouverPlanete(planete2);
     Planete planeteNull = Planete();
-    const Vaisseau& vaisseauTrajet = trouverVaisseau(vaisseau);
+    const Vaisseau &vaisseauTrajet = trouverVaisseau(vaisseau);
     Vaisseau vaisseauNull = Vaisseau();
-    if (planeteDepart == planeteNull || planeteArrivee == planeteNull || vaisseauTrajet == vaisseauNull) { //voudrait dire que trouverPlanete a pas trouve de planete du bon nom ou que trouverVaisseau a pas trouve de vaisseau du bon nom.
+    if (planeteDepart == planeteNull || planeteArrivee == planeteNull || vaisseauTrajet == vaisseauNull)
+    { // voudrait dire que trouverPlanete a pas trouve de planete du bon nom ou que trouverVaisseau a pas trouve de vaisseau du bon nom.
         std::cout << "La ou les planete(s) ou le vaisseau n'existe pas dans le plateau de jeu.\n";
         return false;
     }
-    std::vector<Planete*> planetesAccessibles; //vecteur des planetes accessibles // ListeChainee<Planete> nouvelleListeAdjacence = ListeChainee<Planete>(); //liste chainee des planetes accessibles
+    std::vector<Planete *> planetesAccessibles; // vecteur des planetes accessibles // ListeChainee<Planete> nouvelleListeAdjacence = ListeChainee<Planete>(); //liste chainee des planetes accessibles
     grapheDePlanetes.enleverMarques();
-    std::queue<Planete> file; //file d'element ou de pointeur vers des elements ? a determiner
+    std::queue<Planete> file; // file d'element ou de pointeur vers des elements ? a determiner
     file.push(planeteDepart);
     grapheDePlanetes.marquerElement(planeteDepart);
-    while (!file.empty()) {
-        Planete& planeteRetire = file.front(); //pas sur du &
+    while (!file.empty())
+    {
+        Planete &planeteRetire = file.front(); // pas sur du &
         file.pop();
         if (vaisseauTrajet.getCapaciteCarburant() > std::sqrt(planeteRetire.getX().value() * planeteRetire.getX().value() +
-                planeteArrivee.getY().value() * planeteRetire.getY().value())) { //action(s) de prévisite
+                                                              planeteArrivee.getY().value() * planeteRetire.getY().value()))
+        { // action(s) de prévisite
             return true;
-                }
+        }
         for (Arete<Planete> areteCourante = grapheDePlanetes.premiereArete(planeteRetire); grapheDePlanetes.estArete(areteCourante);
-            areteCourante = grapheDePlanetes.prochaineArete(areteCourante)) {
-            if (!grapheDePlanetes.estMarque(areteCourante.element2)) {
-                grapheDePlanetes.marquerElement(areteCourante.element2); //tous les /*...*/ sont le mm element
+             areteCourante = grapheDePlanetes.prochaineArete(areteCourante))
+        {
+            if (!grapheDePlanetes.estMarque(areteCourante.element2))
+            {
+                grapheDePlanetes.marquerElement(areteCourante.element2); // tous les /*...*/ sont le mm element
                 file.push(areteCourante.element2);
             }
-            }
-        //action(s) de postvisite
+        }
+        // action(s) de postvisite
     }
-    for (const Planete* ptrPlanete : planetesAccessibles) {
-        if (*ptrPlanete == planeteArrivee) { //action(s) de prévisite
+    for (const Planete *ptrPlanete : planetesAccessibles)
+    {
+        if (*ptrPlanete == planeteArrivee)
+        { // action(s) de prévisite
             return true;
         }
     }
@@ -115,33 +129,61 @@ bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &
 void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const std::string &planete1,
                                            const std::string &planete2, std::fstream &os) const
 {
-    const Planete& planeteDepart = trouverPlanete(planete1);
-    const Planete& planeteArrivee = trouverPlanete(planete2);
+    const Planete &planeteDepart = trouverPlanete(planete1);
+    const Planete &planeteArrivee = trouverPlanete(planete2);
     Planete planeteNull = Planete();
-    const Vaisseau& vaisseauTrajet = trouverVaisseau(vaisseau);
+    const Vaisseau &vaisseauTrajet = trouverVaisseau(vaisseau);
     Vaisseau vaisseauNull = Vaisseau();
-    if (planeteDepart == planeteNull || planeteArrivee == planeteNull || vaisseauTrajet == vaisseauNull) { //voudrait dire que trouverPlanete a pas trouve de planete du bon nom ou que trouverVaisseau a pas trouve de vaisseau du bon nom.
+    if (planeteDepart == planeteNull || planeteArrivee == planeteNull || vaisseauTrajet == vaisseauNull)
+    { // voudrait dire que trouverPlanete a pas trouve de planete du bon nom ou que trouverVaisseau a pas trouve de vaisseau du bon nom.
         std::cout << "Une des planetes ou le vaisseau n'existe pas dans le plateau de jeu.\n";
     }
-    //grapheDePlanetes.enleverMarques();
+    os << "ROUTE 2\n";
+    os << "PLANETES " << fichierPlanetes << "\n";
+    os << "VAISSEAU " << vaisseauTrajet.getNomModele()
+       << " " << vaisseauTrajet.getCapaciteCarburant() << "\n";
+
+    os << "DEPART " << planete1 << "\n";
+    os << "ARRIVEE " << planete2 << "\n";
+    std::istringstream fluxConflits(conflits);
+    std::string nation1;
+    std::string mot;
+    std::string nation2;
+    while (fluxConflits >> nation1 >> mot >> nation2)
+    {
+        os << "CONFLIT " << nation1 << " " << nation2 << "\n";
+    }
+    os << "CHEMIN 0\n"; ///// pas sur
+    // Écriture des planètes du chemin
+    for (const Planete &planete : chemin)
+    {
+        // Écrire : nom, distance cumulée et coût cumulé
+    }
+
+    // Écriture du total
+    // Écrire : distance totale, coût total et nombre d'arrêts
+
+    // grapheDePlanetes.enleverMarques();
 
     // ListeChainee<Planete> ListeCheminsOptimaux = ListeChainee<Planete>();
     // ListeCheminsOptimaux.ajouterElement(planeteDepart);
     std::vector<Planete> sommetsNonFixes = planetes;
     std::vector<Planete> sommetsFixes;
     float T[planetes.size()]; // Planete T[planetes.size()];
-    for (int i = 0; i < planetes.size(); i++) {
+    for (int i = 0; i < planetes.size(); i++)
+    {
         T[i] = std::numeric_limits<float>::max();
     }
     T[0] = 0.0;
-    while (sommetsNonFixes.empty()) { // ou while (sommetsFixes.size() < planetes.size()) {                      // for (int j = 0; j <= planetes.size(); j++) { //car le nombre de sommet a fixer est le nombre de sommets dans le vecteur de planetes
-        //choisir un sommet w non fixé tel que T[w] soit minimal :
+    while (sommetsNonFixes.empty())
+    { // ou while (sommetsFixes.size() < planetes.size()) {                      // for (int j = 0; j <= planetes.size(); j++) { //car le nombre de sommet a fixer est le nombre de sommets dans le vecteur de planetes
+        // choisir un sommet w non fixé tel que T[w] soit minimal :
 
-        for (int i = 0; i < planetes.size(); i++) {
-            if (planetes[i] < )
+        for (int i = 0; i < planetes.size(); i++)
+        {
+            if (planetes[i] <)
         }
-        //supprimer w des sommets non fixés
-
+        // supprimer w des sommets non fixés
     }
 }
 
@@ -154,22 +196,27 @@ void PlateauDeJeu::appliquerConflit(const std::string &nation1, const std::strin
 {
     // verifier si les nations sont bien correspondantes a des planetes du jeu
     // partie des changements dans le graphe...
-    if (nation1 == nation2) {
+    if (nation1 == nation2)
+    {
         std::cout << "Une nation ne peut pas etre en conflit avec elle-meme.\n";
         return;
     }
     Planete planete1 = Planete();
     Planete planete2 = Planete();
     Planete planeteNull = Planete();
-    for (const Planete& planete : planetes) {
-        if (planete.getNation() == nation1) {
+    for (const Planete &planete : planetes)
+    {
+        if (planete.getNation() == nation1)
+        {
             planete1 = planete;
         }
-        if (planete.getNation() == nation2) {
+        if (planete.getNation() == nation2)
+        {
             planete2 = planete;
         }
     }
-    if (planete1 == planeteNull || planete2 == planeteNull) {
+    if (planete1 == planeteNull || planete2 == planeteNull)
+    {
         std::cout << "Une des deux ou les deux nations ne sont pas des nations reeles habitantes sur une ou des planetes du plateau de jeu.";
         return;
     }
@@ -179,19 +226,22 @@ void PlateauDeJeu::appliquerConflit(const std::string &nation1, const std::strin
 
 void PlateauDeJeu::afficherSecteurs(const std::string &vaisseau, std::fstream &os)
 {
-    //Partie des composantes Connexes et tout... Faudra faire en sorte que la fonction soit faisable plusieurs fois, surement passer par graphe.h.
-    const Vaisseau& vaisseauTrajet = trouverVaisseau(vaisseau);
+    // Partie des composantes Connexes et tout... Faudra faire en sorte que la fonction soit faisable plusieurs fois, surement passer par graphe.h.
+    const Vaisseau &vaisseauTrajet = trouverVaisseau(vaisseau);
     Vaisseau vaisseauNull = Vaisseau();
-    if (vaisseauTrajet == vaisseauNull) { //voudrait dire que trouverPlanete a pas trouve de planete du bon nom ou que trouverVaisseau a pas trouve de vaisseau du bon nom.
+    if (vaisseauTrajet == vaisseauNull)
+    { // voudrait dire que trouverPlanete a pas trouve de planete du bon nom ou que trouverVaisseau a pas trouve de vaisseau du bon nom.
         std::cout << "Vaisseau inexistant sur le plateau de jeu.\n";
     }
     grapheDePlanetes.enleverMarques();
-    std::vector<Graphe<Planete>> secteurs; //chaque secteur est un sous-graphe, c'est a dire un graphe qui est une sous-partie du gros graphe
-    std::queue<Planete> file; //file d'element ou de pointeur vers des elements ? a determiner
-    //const Planete& planeteDepart = planetes[0]; //Ce n'est pas forcement important par quelle planete on commence, on va commencer par la premiere du vecteur planetes.
-    for (int i = 0; i < planetes.size(); i++) {
-        const Planete& planeteTraitee = planetes[i];
-        if (!grapheDePlanetes.estMarque(planeteTraitee)) {
+    std::vector<Graphe<Planete>> secteurs; // chaque secteur est un sous-graphe, c'est a dire un graphe qui est une sous-partie du gros graphe
+    std::queue<Planete> file;              // file d'element ou de pointeur vers des elements ? a determiner
+    // const Planete& planeteDepart = planetes[0]; //Ce n'est pas forcement important par quelle planete on commence, on va commencer par la premiere du vecteur planetes.
+    for (int i = 0; i < planetes.size(); i++)
+    {
+        const Planete &planeteTraitee = planetes[i];
+        if (!grapheDePlanetes.estMarque(planeteTraitee))
+        {
             // file.push(planeteTraitee);
             grapheDePlanetes.marquerElement(planeteTraitee);
             // // while (!file.empty()) {
@@ -203,25 +253,26 @@ void PlateauDeJeu::afficherSecteurs(const std::string &vaisseau, std::fstream &o
             grapheDuSecteur.ajouterElement(planeteTraitee);
             // fin action(s) de previsite
             for (Arete<Planete> areteCourante = grapheDePlanetes.premiereArete(planeteTraitee);
-                grapheDePlanetes.estArete(areteCourante); areteCourante = grapheDePlanetes.prochaineArete(areteCourante)) {
-                    if (!grapheDePlanetes.estMarque(areteCourante.element2) && ar) {
-                        grapheDePlanetes.marquerElement(areteCourante.element2);
-                        file.push(areteCourante.element2);
-                    }
+                 grapheDePlanetes.estArete(areteCourante); areteCourante = grapheDePlanetes.prochaineArete(areteCourante))
+            {
+                if (!grapheDePlanetes.estMarque(areteCourante.element2) && ar)
+                {
+                    grapheDePlanetes.marquerElement(areteCourante.element2);
+                    file.push(areteCourante.element2);
                 }
+            }
             // debut action(s) de postvisite
-            while (!file.empty()) {
-                //verifier si file.front() a un conflit existant avec une planete qui est deja dans le secteur. Si oui, grapheDuSecteur.nouveauConflit()...
+            while (!file.empty())
+            {
+                // verifier si file.front() a un conflit existant avec une planete qui est deja dans le secteur. Si oui, grapheDuSecteur.nouveauConflit()...
                 grapheDuSecteur.ajouterElement(file.front());
                 file.pop();
             }
 
-            //fin action(s) de postvisite
-        // }
+            // fin action(s) de postvisite
+            // }
         }
-
     }
-
 }
 
 void PlateauDeJeu::afficherPlanetesVaisseauxConflits() const
