@@ -48,8 +48,9 @@ struct ListeChainee {
         courant = tete;
         while (courant->suivant != queue) {
             if (courant->suivant->element == elementASupprimer) {
+                Element* ptrTemp = courant->suivant;
                 courant->suivant = courant->suivant->suivant;
-                delete courant->suivant;
+                delete ptrTemp;
             }
             courant = courant->suivant;
         }
@@ -93,7 +94,9 @@ public:
         ListeChainee<Element> nouvelleListeAdjacence = ListeChainee<Element>();
         nouvelleListeAdjacence.ajouterElement(nouvelElement);
         for (ListeChainee<Element>& listeElements : ListesAdjacence) {
-            nouvelleListeAdjacence.ajouterElement(listeElements.tete->suivant->element);
+            if (listeElements.tete->suivant != nullptr) {
+                nouvelleListeAdjacence.ajouterElement(listeElements.tete->suivant->element);
+            }
             listeElements.ajouterElement(nouvelElement);
         }
         ListesAdjacence.push_back(nouvelleListeAdjacence);
