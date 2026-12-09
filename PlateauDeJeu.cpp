@@ -43,6 +43,10 @@ float PlateauDeJeu::calculerDistance(const Planete& planete1, const Planete& pla
         (planete2.getY().value() - planete1.getY().value()) * (planete2.getY().value() - planete1.getY().value()));
 }
 
+float PlateauDeJeu::calculerCout(const Planete& planete1, const Planete& planete2) const {
+    return calculerDistance(planete1, planete2) * planete1.getPrixEssenceParDistance();
+}
+
 void PlateauDeJeu::chargerPlanetes(std::ifstream &is, const std::string& nomFichier)
 {
     std::string ligne;
@@ -139,7 +143,7 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
     Vaisseau vaisseauNull = Vaisseau();
     if (planeteDepart == planeteNull || planeteArrivee == planeteNull || vaisseauTrajet == vaisseauNull)
     { // voudrait dire que trouverPlanete a pas trouve de planete du bon nom ou que trouverVaisseau a pas trouve de vaisseau du bon nom.
-        std::cout << "Une des planetes ou le vaisseau n'existe pas dans le plateau de jeu.\n";
+        std::cout << "Une des planetes ou alors le vaisseau n'existe pas dans le plateau de jeu.\n";
         return;
     }
     grapheDePlanetes.enleverMarques();
@@ -214,14 +218,13 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
     //Fabrication de la liste chainee de la planete de depart a la planete d'arrivee :
     //boucle... Si element == la planete de depart, nouvel element de depart est son suivant. meme boucle... si element == la planete de depart, nouvel element de depart est son suivant. Faire ca jusqu'a ce que element == element de fin.
     ListeChainee<Planete> listeOptimisee = ListeChainee<Planete>();
-    int i = 0;
     Planete planeteActuelle = planeteArrivee;
     // listeOptimisee.courant = listeOptimisee.tete->suivant;
     while (listeOptimisee.queue->element != planeteDepart) {
         for (int j = 0; j < sommetsOptimise.size(); j++) { // while ()
             // listeOptimisee.courant = listeOptimisee.tete->suivant;
             if (sommetsOptimise[j].element == planeteActuelle) {
-                listeOptimisee.ajouterElement(sommetsOptimise[i].element);
+                listeOptimisee.ajouterElement(sommetsOptimise[j].element);
                 planeteActuelle = sommetsOptimise[j].suivant->element;
                 // listeOptimisee.courant = listeOptimisee.courant->suivant;
             }
@@ -265,36 +268,157 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
     // for (int i = 0; i < sommetsOptimise.size(); i++) { // while ()
     //
     // }
+    std::ostringstream osTemp;
+    int nombrePlanetesDuChemin = 0;
+    float distanceTotale = 0.0;
+    float coutTotal = 0.0;
     listeOptimisee.courant = listeOptimisee.tete->suivant;
-    while (listeOptimisee.courant -> )
-
-    os << "CHEMIN 0\n"; ///// pas sur
-    // Écriture des planètes du chemin
-    for (const Planete &planete : chemin)
-    {
-        // Écrire : nom, distance cumulée et coût cumulé
+    Planete planetePrecedente = listeOptimisee.tete->suivant->element;
+    while (listeOptimisee.courant != nullptr) {
+        osTemp << listeOptimisee.courant->element.getNomPlanete() << " " <<
+            calculerDistance(planetePrecedente, listeOptimisee.courant->element) << " " <<
+                calculerCout(planetePrecedente, listeOptimisee.courant->element) << "\n";
+        distanceTotale += calculerDistance(planetePrecedente, listeOptimisee.courant->element);
+        coutTotal += calculerCout(planetePrecedente, listeOptimisee.courant->element);
+        planetePrecedente = listeOptimisee.courant->element;
+        nombrePlanetesDuChemin++;
+        listeOptimisee.courant = listeOptimisee.courant->suivant;
     }
-
-    // Écriture du total
-    // Écrire : distance totale, coût total et nombre d'arrêts
-
+    os << "CHEMIN " << nombrePlanetesDuChemin << "\n" << osTemp.str() << "TOTAL " << distanceTotale << " " <<
+        coutTotal << " " << nombrePlanetesDuChemin - 2 << "\n";
 }
 
 void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, const std::string &planete1,
-                                                  const std::string &planete2, std::fstream &os) {
+                                                  const std::string &planete2, std::fstream &os) { //adapter pour cout a la place de distance
    
-     const Planete& planeteDepart = trouverPlanete(planete1);
-    const Planete& planeteArrivee = trouverPlanete(planete2);
-    const Vaisseau& vaisseauTrajet = trouverVaisseau(vaisseau);
-
+    const Planete &planeteDepart = trouverPlanete(planete1);
+    const Planete &planeteArrivee = trouverPlanete(planete2);
+    Planete planeteNull = Planete();
+    const Vaisseau &vaisseauTrajet = trouverVaisseau(vaisseau);
+    Vaisseau vaisseauNull = Vaisseau();
+    if (planeteDepart == planeteNull || planeteArrivee == planeteNull || vaisseauTrajet == vaisseauNull)
+    { // voudrait dire que trouverPlanete a pas trouve de planete du bon nom ou que trouverVaisseau a pas trouve de vaisseau du bon nom.
+        std::cout << "Une des planetes ou alors le vaisseau n'existe pas dans le plateau de jeu.\n";
+        return;
+    }
     grapheDePlanetes.enleverMarques();
 
-    os << "ROUTE 3\n";
-    os << "PLANETES " << fichierPlanetes << "\n";
-    os << "VAISSEAU " << vaisseauTrajet.getNomModele()
-       << " " << vaisseauTrajet.getCapaciteCarburant() << "\n";
-    os << "DEPART " << planete1 << "\n";
-    os << "ARRIVEE " << planete2 << "\n";
+    // ListeChainee<Planete> ListeCheminsOptimaux = ListeChainee<Planete>();
+    // ListeCheminsOptimaux.ajouterElement(planeteDepart);
+    std::vector<Planete> sommetsNonFixes = planetes;
+    std::vector<Planete> ensembleFrontiere;
+    //std::vector<Planete> sommetsFixes;
+    std::map<Planete, float> T;//float T[sommetsNonFixes.size()]; // Planete T[planetes.size()];
+    for (const Planete& planete : sommetsNonFixes)
+    {
+        T[planete] = std::numeric_limits<float>::max();
+    }
+    T[planeteDepart] = 0.0;
+    float distanceMinimale = std::numeric_limits<float>::max();
+    Planete planeteTraitee = planeteDepart;
+    ensembleFrontiere.push_back(planeteTraitee);
+    std::vector<NoeudListeChainee<Planete>> sommetsOptimise; //Tous les sommets pointent vers le sommet par lequel on passe pour avoir le chemin le plus court vers le sommet de destination. (le sommet initial pointe vers lui-meme.
+    for (const Planete& planete : planetes) {
+        sommetsOptimise.emplace_back(planete); //emplace_back s'occupe de faire un push back en utilisant le constructeur par deplacement de NoeudListeChainee. Equivalent de push_back, mais pas besoin de specifier le type au complet.
+    }
+    // for (const NoeudListeChainee<Planete>& sommet : sommetOptimise) {
+    //
+    // }
+    while (sommetsNonFixes.empty())
+    { // ou while (sommetsFixes.size() < planetes.size()) {                      // for (int j = 0; j <= planetes.size(); j++) { //car le nombre de sommet a fixer est le nombre de sommets dans le vecteur de planetes
+        // choisir un sommet w non fixé tel que T[w] soit minimal :
+        for (const Planete& planete : ensembleFrontiere)
+        {
+            if (T[planete] < distanceMinimale) {
+                distanceMinimale = T[planete];
+            }
+            planeteTraitee = planete;
+        }
+        // supprimer w des sommets non fixés :
+        for (int i = 0; i < sommetsNonFixes.size(); i++) {
+            if (sommetsNonFixes[i] == planeteTraitee) {
+                sommetsNonFixes.erase(sommetsNonFixes.begin() + i);
+                break;
+            }
+        }
+        for (ListeChainee<Planete> listePlanetes : grapheDePlanetes.getListesAdjacence()) {
+            if (listePlanetes.tete->suivant->element == planeteTraitee) {
+                listePlanetes.courant = listePlanetes.tete->suivant->suivant;
+                while (listePlanetes.courant != nullptr) {
+                    if (T[listePlanetes.courant->element] > T[planeteTraitee] +
+                        calculerDistance(planeteTraitee, listePlanetes.courant->element)) {
+                        T[listePlanetes.courant->element] = T[planeteTraitee] +
+                            calculerDistance(planeteTraitee, listePlanetes.courant->element);
+                        for (NoeudListeChainee<Planete>& sommet : sommetsOptimise) {
+                            if (sommet.element == planeteTraitee) {
+                                listePlanetes.courant->suivant = sommet.suivant;
+                            }
+                        }
+                        bool dansFrontiere = false;
+                        for (const Planete& sommet : ensembleFrontiere) {
+                            if (listePlanetes.courant->element == sommet) {
+                                dansFrontiere = true;
+                                break;
+                            }
+                        }
+                        if (dansFrontiere == false) {
+                            ensembleFrontiere.push_back(listePlanetes.courant->element);
+                        }
+                    }
+                    listePlanetes.courant = listePlanetes.courant->suivant;
+                }
+            }
+        }
+    }
+
+
+
+    os << "ROUTE 2\n" << "PLANETES " << fichierPlanetesCharge << "\nVAISSEAU " << vaisseauTrajet.getNomModele() << " " <<
+        vaisseauTrajet.getCapaciteCarburant() << "\n" << "DEPART " << planete1 << "\nARRIVEE " << planete2 << "\n";
+
+    // Code de conflits de Ryso :
+    std::istringstream fluxConflits(conflits);
+    std::string nation1;
+    std::string mot;
+    std::string nation2;
+    while (fluxConflits >> nation1 >> mot >> nation2)
+    {
+        os << "CONFLIT " << nation1 << " " << nation2 << "\n";
+    }
+
+    // Code de conflits de Alec :
+    // int positionPrecedente = 0;
+    // int positionActuelle;
+    // std::string conflit;
+    // while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
+    //     conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
+    //     positionPrecedente = positionActuelle + 1;
+    //     os << "CONFLIT " << conflit << "\n";
+    // }
+
+    // std::ostringstream osTemp;
+    // for (int i = 0; i < sommetsOptimise.size(); i++) { // while ()
+    //
+    // }
+    std::ostringstream osTemp;
+    int nombrePlanetesDuChemin = 0;
+    float distanceTotale = 0.0;
+    float coutTotal = 0.0;
+    listeOptimisee.courant = listeOptimisee.tete->suivant;
+    Planete planetePrecedente = listeOptimisee.tete->suivant->element;
+    while (listeOptimisee.courant != nullptr) {
+        osTemp << listeOptimisee.courant->element.getNomPlanete() << " " <<
+            calculerDistance(planetePrecedente, listeOptimisee.courant->element) << " " <<
+                calculerCout(planetePrecedente, listeOptimisee.courant->element) << "\n";
+        distanceTotale += calculerDistance(planetePrecedente, listeOptimisee.courant->element);
+        coutTotal += calculerCout(planetePrecedente, listeOptimisee.courant->element);
+        planetePrecedente = listeOptimisee.courant->element;
+        nombrePlanetesDuChemin++;
+        listeOptimisee.courant = listeOptimisee.courant->suivant;
+    }
+    os << "CHEMIN " << nombrePlanetesDuChemin << "\n" << osTemp.str() << "TOTAL " << distanceTotale << " " <<
+        coutTotal << " " << nombrePlanetesDuChemin - 2 << "\n";
+}
 
 }
 

@@ -23,6 +23,7 @@ class PlateauDeJeu {
     const Vaisseau& trouverVaisseau(const std::string& vaisseauCherche) const;
     const Planete& trouverPlanete(const std::string& planeteCherchee) const;
     float calculerDistance(const Planete& planete1, const Planete& planete2) const;
+    float calculerCout(const Planete& planete1, const Planete& planete2) const;
 public:
     PlateauDeJeu() = default; //je crois, ça dépend des attributs
     ~PlateauDeJeu(); //ça aussi ça dépend des attributs

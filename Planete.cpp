@@ -23,6 +23,10 @@ const std::string& Planete::getNation() const {
     return Nation;
 }
 
+float Planete::getPrixEssenceParDistance() const {
+    return PrixEssenceParDistance;
+}
+
 /*
  * Nous jugeons logiquement que si l'on parle de deux planetes dont le
  * nom et les coordonnees sont les memes, il s'agit de la meme planete.
