@@ -4,7 +4,7 @@
 #include "Vaisseau.h" //à revérifier, peut-être inclut dans graphe mais jpense pas
 #include "Graphe.h" //à revérifier, très surement que oui
 #include <fstream>
-#include <sstream>
+// #include <sstream>
 
 class PlateauDeJeu {
     /*
