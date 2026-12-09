@@ -191,7 +191,7 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
                             calculerDistance(planeteTraitee, listePlanetes.courant->element);
                         for (NoeudListeChainee<Planete>& sommet : sommetsOptimise) {
                             if (sommet.element == planeteTraitee) {
-                                sommet.suivant = listePlanetes.courant->suivant;
+                                listePlanetes.courant->suivant = sommet.suivant;
                             }
                         }
                         bool dansFrontiere = false;
@@ -211,10 +211,37 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
         }
     }
 
+    //Fabrication de la liste chainee de la planete de depart a la planete d'arrivee :
+    //boucle... Si element == la planete de depart, nouvel element de depart est son suivant. meme boucle... si element == la planete de depart, nouvel element de depart est son suivant. Faire ca jusqu'a ce que element == element de fin.
+    ListeChainee<Planete> listeOptimisee = ListeChainee<Planete>();
+    int i = 0;
+    Planete planeteActuelle = planeteArrivee;
+    // listeOptimisee.courant = listeOptimisee.tete->suivant;
+    while (listeOptimisee.queue->element != planeteDepart) {
+        for (int j = 0; j < sommetsOptimise.size(); j++) { // while ()
+            // listeOptimisee.courant = listeOptimisee.tete->suivant;
+            if (sommetsOptimise[j].element == planeteActuelle) {
+                listeOptimisee.ajouterElement(sommetsOptimise[i].element);
+                planeteActuelle = sommetsOptimise[j].suivant->element;
+                // listeOptimisee.courant = listeOptimisee.courant->suivant;
+            }
+        }
+    }
+    // ListeChainee<Planete> listeOptimisee = ListeChainee<Planete>();
+    // for (int i = 0; i < sommetsOptimise.size(); i++) { // while ()
+    //     listeOptimisee.courant = listeOptimisee.tete->suivant;
+    //     while (sommetsOptimise[i].suivant != sommetsOptimise[i].suivant->suivant &&
+    //         sommetsOptimise[i].suivant->suivant != sommetsOptimise[i].suivant->suivant->suivant) {
+    //         if () {
+    //             listeOptimisee.ajouterElement(sommetsOptimise[i].element);
+    //         }
+    //         }
+    // }
 
     os << "ROUTE 2\n" << "PLANETES " << fichierPlanetesCharge << "\nVAISSEAU " << vaisseauTrajet.getNomModele() << " " <<
-        vaisseauTrajet.getCapaciteCarburant() << "\n" << "DEPART " << planete1 << "\n";
-    os << "ARRIVEE " << planete2 << "\n";
+        vaisseauTrajet.getCapaciteCarburant() << "\n" << "DEPART " << planete1 << "\nARRIVEE " << planete2 << "\n";
+
+    // Code de conflits de Ryso :
     std::istringstream fluxConflits(conflits);
     std::string nation1;
     std::string mot;
@@ -223,6 +250,24 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
     {
         os << "CONFLIT " << nation1 << " " << nation2 << "\n";
     }
+
+    // Code de conflits de Alec :
+    // int positionPrecedente = 0;
+    // int positionActuelle;
+    // std::string conflit;
+    // while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
+    //     conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
+    //     positionPrecedente = positionActuelle + 1;
+    //     os << "CONFLIT " << conflit << "\n";
+    // }
+
+    // std::ostringstream osTemp;
+    // for (int i = 0; i < sommetsOptimise.size(); i++) { // while ()
+    //
+    // }
+    listeOptimisee.courant = listeOptimisee.tete->suivant;
+    while (listeOptimisee.courant -> )
+
     os << "CHEMIN 0\n"; ///// pas sur
     // Écriture des planètes du chemin
     for (const Planete &planete : chemin)
@@ -338,14 +383,27 @@ void PlateauDeJeu::afficherSecteurs(const std::string &vaisseau, std::fstream &o
     }
     osTemp2 << "SECTEURS " << nombreSecteurs << "\nPLANETES " << fichierPlanetesCharge << "\nVAISSEAU " <<
         vaisseauTrajet.getNomModele() << " " << vaisseauTrajet.getCapaciteCarburant() << "\n";
-    int positionPrecedente = 0;
-    int positionActuelle;
-    std::string conflit;
-    while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
-        conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
-        positionPrecedente = positionActuelle + 1;
-        osTemp2 << "CONFLIT " << conflit << "\n";
+
+    // Code de conflits de Ryso :
+    std::istringstream fluxConflits(conflits);
+    std::string nation1;
+    std::string mot;
+    std::string nation2;
+    while (fluxConflits >> nation1 >> mot >> nation2)
+    {
+        osTemp2 << "CONFLIT " << nation1 << " " << nation2 << "\n";
     }
+
+    // Code de conflits de Alec :
+    // int positionPrecedente = 0;
+    // int positionActuelle;
+    // std::string conflit;
+    // while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
+    //     conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
+    //     positionPrecedente = positionActuelle + 1;
+    //     osTemp2 << "CONFLIT " << conflit << "\n";
+    // }
+
     os << osTemp2.str() << osTemp1.str(); //affiche dans le fichier
     std::cout << osTemp2.str() << osTemp1.str(); //affiche dans la console
 
