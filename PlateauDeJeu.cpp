@@ -190,7 +190,9 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
                 listePlanetes.courant = listePlanetes.tete->suivant->suivant;
                 while (listePlanetes.courant != nullptr) {
                     if (T[listePlanetes.courant->element] > T[planeteTraitee] +
-                        calculerDistance(planeteTraitee, listePlanetes.courant->element)) {
+                        calculerDistance(planeteTraitee, listePlanetes.courant->element) &&
+                            vaisseauTrajet.getCapaciteCarburant() >=
+                                calculerDistance(planeteTraitee, listePlanetes.courant->element)) {
                         T[listePlanetes.courant->element] = T[planeteTraitee] +
                             calculerDistance(planeteTraitee, listePlanetes.courant->element);
                         for (NoeudListeChainee<Planete>& sommet : sommetsOptimise) {
@@ -241,7 +243,8 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
     //         }
     // }
 
-    os << "ROUTE 2\n" << "PLANETES " << fichierPlanetesCharge << "\nVAISSEAU " << vaisseauTrajet.getNomModele() << " " <<
+    std::ostringstream osTemp1;
+    osTemp1 << "ROUTE 2\n" << "PLANETES " << fichierPlanetesCharge << "\nVAISSEAU " << vaisseauTrajet.getNomModele() << " " <<
         vaisseauTrajet.getCapaciteCarburant() << "\n" << "DEPART " << planete1 << "\nARRIVEE " << planete2 << "\n";
 
     // Code de conflits de Ryso :
@@ -251,12 +254,12 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
     std::string nation2;
     while (fluxConflits >> nation1 >> mot >> nation2)
     {
-        os << "CONFLIT " << nation1 << " " << nation2 << "\n";
+        osTemp1 << "CONFLIT " << nation1 << " " << nation2 << "\n";
     }
 
     // Code de conflits de Alec :
     // int positionPrecedente = 0;
-    // int positionActuelle;
+    // int positionActuelle = 0;
     // std::string conflit;
     // while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
     //     conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
@@ -268,14 +271,14 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
     // for (int i = 0; i < sommetsOptimise.size(); i++) { // while ()
     //
     // }
-    std::ostringstream osTemp;
+    std::ostringstream osTemp2;
     int nombrePlanetesDuChemin = 0;
     float distanceTotale = 0.0;
     float coutTotal = 0.0;
     listeOptimisee.courant = listeOptimisee.tete->suivant;
     Planete planetePrecedente = listeOptimisee.tete->suivant->element;
     while (listeOptimisee.courant != nullptr) {
-        osTemp << listeOptimisee.courant->element.getNomPlanete() << " " <<
+        osTemp2 << listeOptimisee.courant->element.getNomPlanete() << " " <<
             calculerDistance(planetePrecedente, listeOptimisee.courant->element) << " " <<
                 calculerCout(planetePrecedente, listeOptimisee.courant->element) << "\n";
         distanceTotale += calculerDistance(planetePrecedente, listeOptimisee.courant->element);
@@ -284,8 +287,10 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
         nombrePlanetesDuChemin++;
         listeOptimisee.courant = listeOptimisee.courant->suivant;
     }
-    os << "CHEMIN " << nombrePlanetesDuChemin << "\n" << osTemp.str() << "TOTAL " << distanceTotale << " " <<
+    osTemp1 << "CHEMIN " << nombrePlanetesDuChemin << "\n" << osTemp2.str() << "TOTAL " << distanceTotale << " " <<
         coutTotal << " " << nombrePlanetesDuChemin - 2 << "\n";
+    os << osTemp1.str();
+    std::cout << osTemp1.str();
 }
 
 void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, const std::string &planete1,
@@ -314,7 +319,7 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
         T[planete] = std::numeric_limits<float>::max();
     }
     T[planeteDepart] = 0.0;
-    float distanceMinimale = std::numeric_limits<float>::max();
+    float coutMinimal = std::numeric_limits<float>::max();
     Planete planeteTraitee = planeteDepart;
     ensembleFrontiere.push_back(planeteTraitee);
     std::vector<NoeudListeChainee<Planete>> sommetsOptimise; //Tous les sommets pointent vers le sommet par lequel on passe pour avoir le chemin le plus court vers le sommet de destination. (le sommet initial pointe vers lui-meme.
@@ -329,8 +334,8 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
         // choisir un sommet w non fixé tel que T[w] soit minimal :
         for (const Planete& planete : ensembleFrontiere)
         {
-            if (T[planete] < distanceMinimale) {
-                distanceMinimale = T[planete];
+            if (T[planete] < coutMinimal) {
+                coutMinimal = T[planete];
             }
             planeteTraitee = planete;
         }
@@ -346,7 +351,9 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
                 listePlanetes.courant = listePlanetes.tete->suivant->suivant;
                 while (listePlanetes.courant != nullptr) {
                     if (T[listePlanetes.courant->element] > T[planeteTraitee] +
-                        calculerDistance(planeteTraitee, listePlanetes.courant->element)) {
+                        calculerCout(planeteTraitee, listePlanetes.courant->element) &&
+                            vaisseauTrajet.getCapaciteCarburant() >=
+                                calculerDistance(planeteTraitee, listePlanetes.courant->element)) {
                         T[listePlanetes.courant->element] = T[planeteTraitee] +
                             calculerDistance(planeteTraitee, listePlanetes.courant->element);
                         for (NoeudListeChainee<Planete>& sommet : sommetsOptimise) {
@@ -371,9 +378,24 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
         }
     }
 
+    //Fabrication de la liste chainee de la planete de depart a la planete d'arrivee :
+    //boucle... Si element == la planete de depart, nouvel element de depart est son suivant. meme boucle... si element == la planete de depart, nouvel element de depart est son suivant. Faire ca jusqu'a ce que element == element de fin.
+    ListeChainee<Planete> listeOptimisee = ListeChainee<Planete>();
+    Planete planeteActuelle = planeteArrivee;
+    // listeOptimisee.courant = listeOptimisee.tete->suivant;
+    while (listeOptimisee.queue->element != planeteDepart) {
+        for (int j = 0; j < sommetsOptimise.size(); j++) { // while ()
+            // listeOptimisee.courant = listeOptimisee.tete->suivant;
+            if (sommetsOptimise[j].element == planeteActuelle) {
+                listeOptimisee.ajouterElement(sommetsOptimise[j].element);
+                planeteActuelle = sommetsOptimise[j].suivant->element;
+                // listeOptimisee.courant = listeOptimisee.courant->suivant;
+            }
+        }
+    }
 
-
-    os << "ROUTE 2\n" << "PLANETES " << fichierPlanetesCharge << "\nVAISSEAU " << vaisseauTrajet.getNomModele() << " " <<
+    std::ostringstream osTemp1;
+    osTemp1 << "ROUTE 3\n" << "PLANETES " << fichierPlanetesCharge << "\nVAISSEAU " << vaisseauTrajet.getNomModele() << " " <<
         vaisseauTrajet.getCapaciteCarburant() << "\n" << "DEPART " << planete1 << "\nARRIVEE " << planete2 << "\n";
 
     // Code de conflits de Ryso :
@@ -383,12 +405,12 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
     std::string nation2;
     while (fluxConflits >> nation1 >> mot >> nation2)
     {
-        os << "CONFLIT " << nation1 << " " << nation2 << "\n";
+        osTemp1 << "CONFLIT " << nation1 << " " << nation2 << "\n";
     }
 
     // Code de conflits de Alec :
     // int positionPrecedente = 0;
-    // int positionActuelle;
+    // int positionActuelle = 0;
     // std::string conflit;
     // while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
     //     conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
@@ -400,14 +422,14 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
     // for (int i = 0; i < sommetsOptimise.size(); i++) { // while ()
     //
     // }
-    std::ostringstream osTemp;
+    std::ostringstream osTemp2;
     int nombrePlanetesDuChemin = 0;
     float distanceTotale = 0.0;
     float coutTotal = 0.0;
     listeOptimisee.courant = listeOptimisee.tete->suivant;
     Planete planetePrecedente = listeOptimisee.tete->suivant->element;
     while (listeOptimisee.courant != nullptr) {
-        osTemp << listeOptimisee.courant->element.getNomPlanete() << " " <<
+        osTemp2 << listeOptimisee.courant->element.getNomPlanete() << " " <<
             calculerDistance(planetePrecedente, listeOptimisee.courant->element) << " " <<
                 calculerCout(planetePrecedente, listeOptimisee.courant->element) << "\n";
         distanceTotale += calculerDistance(planetePrecedente, listeOptimisee.courant->element);
@@ -416,10 +438,10 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
         nombrePlanetesDuChemin++;
         listeOptimisee.courant = listeOptimisee.courant->suivant;
     }
-    os << "CHEMIN " << nombrePlanetesDuChemin << "\n" << osTemp.str() << "TOTAL " << distanceTotale << " " <<
+    osTemp1 << "CHEMIN " << nombrePlanetesDuChemin << "\n" << osTemp2.str() << "TOTAL " << distanceTotale << " " <<
         coutTotal << " " << nombrePlanetesDuChemin - 2 << "\n";
-}
-
+    os << osTemp1.str();
+    std::cout << osTemp1.str();
 }
 
 void PlateauDeJeu::appliquerConflit(const std::string &nation1, const std::string &nation2)
@@ -483,6 +505,32 @@ void PlateauDeJeu::afficherSecteurs(const std::string &vaisseau, std::fstream &o
                 file.pop();
                 // debut action(s) de previsite
                 //verifier si file.front() a un conflit existant avec une planete qui est deja dans le secteur. Si oui, grapheDuSecteur.nouveauConflit()...
+                int positionPrecedente = 0;
+                int positionActuelle = 0;
+                // while ((positionActuelle = conflits.find(planeteDepart.getNation(), positionPrecedente)) != std::string::npos) {
+                std::istringstream fluxConflits(conflits);
+                std::string nation1;
+                std::string mot;
+                std::string nation2;
+                while (fluxConflits >> nation1 >> mot >> nation2)
+                {
+                    if (nation1 == planeteDepart.getNation()) {
+                        for (int j = 0; j < grapheDuSecteur.getListesAdjacence().size(); j++) // for (const Planete& planeteDuSecteur : grapheDuSecteur.getListesAdjacence())
+                            if (grapheDuSecteur.getListesAdjacence()[j].tete->suivant->element.getNation() == nation2) {
+                                grapheDuSecteur.nouveauConflit(planeteDepart,
+                                    grapheDuSecteur.getListesAdjacence()[j].tete->suivant->element);
+                            }
+                    }
+                    if (nation2 == planeteTraitee.getNation()) {
+                        for (int j = 0; j < grapheDuSecteur.getListesAdjacence().size(); j++) // for (const Planete& planeteDuSecteur : grapheDuSecteur.getListesAdjacence())
+                            if (grapheDuSecteur.getListesAdjacence()[j].tete->suivant->element.getNation() == nation1) {
+                                grapheDuSecteur.nouveauConflit(planeteDepart,
+                                    grapheDuSecteur.getListesAdjacence()[j].tete->suivant->element);
+                            }
+                    }
+                }
+                    // for (int j = 0; j < grapheDuSecteur.getListesAdjacence().size(); j++) // for (const Planete& planeteDuSecteur : grapheDuSecteur.getListesAdjacence())
+                    //     if (grapheDuSecteur.getListesAdjacence()[j].tete->suivant->element.getNation() == planeteDepart)
                 grapheDuSecteur.ajouterElement(planeteDepart);
                 // fin action(s) de previsite
                 for (Arete<Planete> areteCourante = grapheDePlanetes.premiereArete(planeteDepart);
