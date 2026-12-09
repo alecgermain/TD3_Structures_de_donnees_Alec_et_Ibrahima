@@ -7,6 +7,19 @@
 #include <map>
 // #include <sstream>
 
+struct Sommet {
+    Planete planete; //faut créer explicitement element (avec le constructeur)
+    Sommet *suivant;
+    //on aura surement besoin de juste un des deux constructeurs mais pour l'instant je mets les deux.
+    Sommet(const Planete &infoPlanete, Sommet *noeudSuivant = nullptr) : planete(infoPlanete),
+        suivant(noeudSuivant) {}
+    Sommet(Sommet *noeudSuivant = nullptr) : suivant(noeudSuivant) {}
+    Sommet(const Sommet& noeudCopy) = delete; //Eviter la copie des noeuds evite beaucoup de problemes potentiels.
+    Sommet(const Sommet&& noeudDeplacement) : planete(std::move(noeudDeplacement.planete)),
+        suivant(std::move(noeudDeplacement.suivant)) {} //faire qqchose pour suivant ? // Cependant pertinent d'implementer un constructeur par deplacement pour pouvoir quand meme stocker des noeuds dans un vecteur avec push_back (push_back doit forcement utiliser un constructeur par copie ou un constructeur par deplacement)
+    //Pas besoin de destructeur ?
+};
+
 class PlateauDeJeu {
     /*
     attributs...

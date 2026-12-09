@@ -188,7 +188,7 @@ public:
             }
         }
         return false;
-    }
+    // }
         // for (const ListeChainee<Element>& listeElements : ListesAdjacence) {
         //     if (listeElements.tete->suivant->element == areteTraitee.element1) {
         //         listeElements.courant = listeElements.tete->suivant;

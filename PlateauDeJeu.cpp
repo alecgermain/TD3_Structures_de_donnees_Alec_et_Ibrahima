@@ -110,7 +110,7 @@ bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &
     {
         Planete planeteRetire = file.front(); // pas sur du &
         file.pop();
-        
+
         // if (vaisseauTrajet.getCapaciteCarburant() >= calculerDistance(planeteDepart, planeteRetire)) { //action(s) de prévisite
         //     if (planeteRetire == planeteArrivee) {
         //         return true;
@@ -172,7 +172,7 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
     float distanceMinimale = std::numeric_limits<float>::max();
     Planete planeteTraitee = planeteDepart;
     ensembleFrontiere.push_back(planeteTraitee);
-    std::vector<NoeudListeChainee<Planete>> sommetsOptimise; //Tous les sommets pointent vers le sommet par lequel on passe pour avoir le chemin le plus court vers le sommet de destination. (le sommet initial pointe vers lui-meme.
+    std::vector<Sommet> sommetsOptimise; //Tous les sommets pointent vers le sommet par lequel on passe pour avoir le chemin le plus court vers le sommet de destination. (le sommet initial pointe vers lui-meme.
     for (const Planete& planete : planetes) {
         sommetsOptimise.emplace_back(planete); //emplace_back s'occupe de faire un push back en utilisant le constructeur par deplacement de NoeudListeChainee. Equivalent de push_back, mais pas besoin de specifier le type au complet.
     }
@@ -206,9 +206,9 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
                                 calculerDistance(planeteTraitee, listePlanetes.courant->element)) {
                         T[listePlanetes.courant->element] = T[planeteTraitee] +
                             calculerDistance(planeteTraitee, listePlanetes.courant->element);
-                        for (NoeudListeChainee<Planete>& sommet : sommetsOptimise) {
-                            if (sommet.element == planeteTraitee) {
-                                listePlanetes.courant->suivant = sommet.suivant;
+                        for (Sommet& sommet : sommetsOptimise) {
+                            if (sommet.planete == planeteTraitee) {
+                                listePlanetes.courant->suivant->element = sommet.suivant->planete;
                             }
                         }
                         bool dansFrontiere = false;
@@ -236,9 +236,9 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
     while (listeOptimisee.queue->element != planeteDepart) {
         for (int j = 0; j < sommetsOptimise.size(); j++) { // while ()
             // listeOptimisee.courant = listeOptimisee.tete->suivant;
-            if (sommetsOptimise[j].element == planeteActuelle) {
-                listeOptimisee.ajouterElement(sommetsOptimise[j].element);
-                planeteActuelle = sommetsOptimise[j].suivant->element;
+            if (sommetsOptimise[j].planete == planeteActuelle) {
+                listeOptimisee.ajouterElement(sommetsOptimise[j].planete);
+                planeteActuelle = sommetsOptimise[j].suivant->planete;
                 // listeOptimisee.courant = listeOptimisee.courant->suivant;
             }
         }
@@ -333,7 +333,7 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
     float coutMinimal = std::numeric_limits<float>::max();
     Planete planeteTraitee = planeteDepart;
     ensembleFrontiere.push_back(planeteTraitee);
-    std::vector<NoeudListeChainee<Planete>> sommetsOptimise; //Tous les sommets pointent vers le sommet par lequel on passe pour avoir le chemin le plus court vers le sommet de destination. (le sommet initial pointe vers lui-meme.
+    std::vector<Sommet> sommetsOptimise; //Tous les sommets pointent vers le sommet par lequel on passe pour avoir le chemin le plus court vers le sommet de destination. (le sommet initial pointe vers lui-meme.
     for (const Planete& planete : planetes) {
         sommetsOptimise.emplace_back(planete); //emplace_back s'occupe de faire un push back en utilisant le constructeur par deplacement de NoeudListeChainee. Equivalent de push_back, mais pas besoin de specifier le type au complet.
     }
@@ -367,9 +367,9 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
                                 calculerDistance(planeteTraitee, listePlanetes.courant->element)) {
                         T[listePlanetes.courant->element] = T[planeteTraitee] +
                             calculerDistance(planeteTraitee, listePlanetes.courant->element);
-                        for (NoeudListeChainee<Planete>& sommet : sommetsOptimise) {
-                            if (sommet.element == planeteTraitee) {
-                                listePlanetes.courant->suivant = sommet.suivant;
+                        for (Sommet& sommet : sommetsOptimise) {
+                            if (sommet.planete == planeteTraitee) {
+                                listePlanetes.courant->suivant->element = sommet.suivant->planete;
                             }
                         }
                         bool dansFrontiere = false;
@@ -397,9 +397,9 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
     while (listeOptimisee.queue->element != planeteDepart) {
         for (int j = 0; j < sommetsOptimise.size(); j++) { // while ()
             // listeOptimisee.courant = listeOptimisee.tete->suivant;
-            if (sommetsOptimise[j].element == planeteActuelle) {
-                listeOptimisee.ajouterElement(sommetsOptimise[j].element);
-                planeteActuelle = sommetsOptimise[j].suivant->element;
+            if (sommetsOptimise[j].planete == planeteActuelle) {
+                listeOptimisee.ajouterElement(sommetsOptimise[j].planete);
+                planeteActuelle = sommetsOptimise[j].suivant->planete;
                 // listeOptimisee.courant = listeOptimisee.courant->suivant;
             }
         }
