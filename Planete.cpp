@@ -38,8 +38,8 @@ bool Planete::operator==(const Planete& planeteComparaison) const {
     return false;
 }
 
-bool Planete::operator<(const Planete& autre) const {
-    return NomPlanete < autre.NomPlanete;
+bool Planete::operator<(const Planete& planeteComparaison) const {
+    return NomPlanete < planeteComparaison.NomPlanete;
 }
 
 void Planete::afficherInfos() const {
