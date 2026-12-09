@@ -71,14 +71,19 @@ void PlateauDeJeu::chargerVaisseaux(std::ifstream &is)
 // j'ai l'impression que pour cette méthode là on pourrait ne pas passer par PlateauDeJeu et donc passer du main à graphe directement.
 bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &planete1, const std::string &planete2)
 {
+    if (planete1 == planete2) {
+        return true;
+    }
     const Planete& planeteDepart = trouverPlanete(planete1);
     const Planete& planeteArrivee = trouverPlanete(planete2);
     Planete planeteNull = Planete();
     const Vaisseau& vaisseauTrajet = trouverVaisseau(vaisseau);
     Vaisseau vaisseauNull = Vaisseau();
     if (planeteDepart == planeteNull || planeteArrivee == planeteNull || vaisseauTrajet == vaisseauNull) { //voudrait dire que trouverPlanete a pas trouve de planete du bon nom ou que trouverVaisseau a pas trouve de vaisseau du bon nom.
+        std::cout << "La ou les planete(s) ou le vaisseau n'existe pas dans le plateau de jeu.\n";
         return false;
     }
+    std::vector<Planete*> planetesAccessibles; //vecteur des planetes accessibles // ListeChainee<Planete> nouvelleListeAdjacence = ListeChainee<Planete>(); //liste chainee des planetes accessibles
     grapheDePlanetes.enleverMarques();
     std::queue<Planete> file; //file d'element ou de pointeur vers des elements ? a determiner
     file.push(planeteDepart);
@@ -86,13 +91,11 @@ bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &
     while (!file.empty()) {
         Planete& planeteRetire = file.front(); //pas sur du &
         file.pop();
-        if (planeteRetire == planeteArrivee && vaisseauTrajet.getCapaciteCarburant() >
-            std::sqrt(planeteRetire.getX().value() * planeteRetire.getX().value() +
+        if (vaisseauTrajet.getCapaciteCarburant() > std::sqrt(planeteRetire.getX().value() * planeteRetire.getX().value() +
                 planeteArrivee.getY().value() * planeteRetire.getY().value())) { //action(s) de prévisite
             return true;
-        } //STAND BY STAND BY STAND BY STAND BY STAND BY STAND BY STAND BY STAND BY STAND BY STAND BY STAND BY STAND BY STAND BY STAND BY
-        if
-        for (Arete<Planete>& areteCourante = grapheDePlanetes.premiereArete(planeteRetire); grapheDePlanetes.estArete(areteCourante);
+                }
+        for (Arete<Planete> areteCourante = grapheDePlanetes.premiereArete(planeteRetire); grapheDePlanetes.estArete(areteCourante);
             areteCourante = grapheDePlanetes.prochaineArete(areteCourante)) {
             if (!grapheDePlanetes.estMarque(areteCourante.element2)) {
                 grapheDePlanetes.marquerElement(areteCourante.element2); //tous les /*...*/ sont le mm element
@@ -100,6 +103,11 @@ bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &
             }
             }
         //action(s) de postvisite
+    }
+    for (const Planete* ptrPlanete : planetesAccessibles) {
+        if (*ptrPlanete == planeteArrivee) { //action(s) de prévisite
+            return true;
+        }
     }
     return false;
 }
