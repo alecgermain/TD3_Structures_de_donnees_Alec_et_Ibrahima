@@ -85,6 +85,9 @@ public:
         }
         //Normalement la destruction de ListesAdjacence se fait tres bien toute seule en appelant pour chaque element du vecteur le ~ListeChainee() que j'ai implemente.
     }
+    const std::vector<ListeChainee<Element>>& getListesAdjacence() {
+        return ListesAdjacence;
+    }
     void ajouterElement(const Element& nouvelElement) {
         ListeChainee<Element> nouvelleListeAdjacence = ListeChainee<Element>();
         nouvelleListeAdjacence.ajouterElement(nouvelElement);
