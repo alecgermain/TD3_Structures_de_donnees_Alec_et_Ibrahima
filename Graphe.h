@@ -193,6 +193,9 @@ public:
                 listeElements.courant = listeElements.tete->suivant;
                 while (listeElements.courant != nullptr) {
                     if (listeElements.courant->element == areteActuelle.element2) {
+                        if (listeElements.courant->suivant == nullptr) {
+                            return Arete<Element>();
+                        }
                         return Arete<Element>(listeElements.tete->suivant->element,
                     listeElements.courant->suivant->element);
                     }
