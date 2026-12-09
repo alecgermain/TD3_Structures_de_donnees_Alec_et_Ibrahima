@@ -95,6 +95,9 @@ public:
         //faut faire une nouvelle liste d'adjacence ou la tete est ce nouvel element
         //Il faut l'ajouter à la fin de toutes les listes d'adjacence des elements qui vont etre adjacent à ce nouvel element. Normalement puisqu'il y a pas de conflit avec le nouvel element, il y a pas d'element au moment de l'ajout qui n'est pas adjacent au nouvel element.
     }
+    int compterElements() {
+        return ListesAdjacence.size();
+    }
     bool estMarque(const Element& ElementMarque) {
         // for (/*const*/ Element* element : ElementsMarques) {
         for (const Element* element : ElementsMarques) {

@@ -4,7 +4,7 @@
 #include "Vaisseau.h" //à revérifier, peut-être inclut dans graphe mais jpense pas
 #include "Graphe.h" //à revérifier, très surement que oui
 #include <fstream>
-#include <vector> //dépend si déjà inclut dans graphe
+#include <sstream>
 
 class PlateauDeJeu {
     /*
@@ -20,6 +20,7 @@ class PlateauDeJeu {
     void ajouterPlanete(const Planete& nouvellePlanete); //en privé car sera seulement utilisé par chargerPlanetes
     const Vaisseau& trouverVaisseau(const std::string& vaisseauCherche) const;
     const Planete& trouverPlanete(const std::string& planeteCherchee) const;
+    float calculerDistance(const Planete& planete1, const Planete& planete2) const;
 public:
     PlateauDeJeu() = default; //je crois, ça dépend des attributs
     ~PlateauDeJeu(); //ça aussi ça dépend des attributs
