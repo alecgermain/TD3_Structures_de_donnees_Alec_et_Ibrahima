@@ -107,14 +107,16 @@ bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &
     grapheDePlanetes.enleverMarques();
     std::queue<Planete> file; // file d'element ou de pointeur vers des elements ? a determiner
     file.push(planeteDepart);
-    Planete planeteTemp = planeteDepart;
-    grapheDePlanetes.marquerElement(planeteTemp);
+    grapheDePlanetes.marquerElement(planeteDepart);
     while (!file.empty())
     {
-        Planete &planeteRetire = file.front(); // pas sur du &
+        Planete planeteRetire = file.front(); // pas sur du &
         file.pop();
         if (vaisseauTrajet.getCapaciteCarburant() >= calculerDistance(planeteDepart, planeteRetire)) { //action(s) de prévisite
-            planetesAccessibles.push_back(&planeteRetire);
+            if (planeteRetire == planeteArrivee) {
+                return true;
+            }
+            //planetesAccessibles.push_back(&planeteRetire);
         }
         for (Arete<Planete> areteCourante = grapheDePlanetes.premiereArete(planeteRetire); grapheDePlanetes.estArete(areteCourante);
              areteCourante = grapheDePlanetes.prochaineArete(areteCourante))
@@ -127,13 +129,13 @@ bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &
         }
         // action(s) de postvisite
     }
-    for (const Planete *ptrPlanete : planetesAccessibles)
-    {
-        if (*ptrPlanete == planeteArrivee)
-        { // action(s) de prévisite
-            return true;
-        }
-    }
+    //for (const Planete *ptrPlanete : planetesAccessibles)
+    //{
+    //    if (*ptrPlanete == planeteArrivee)
+    //    { // action(s) de prévisite
+    //        return true;
+    //    }
+    //}
     return false;
 }
 

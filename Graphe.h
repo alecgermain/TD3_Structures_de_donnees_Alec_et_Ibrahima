@@ -96,6 +96,7 @@ public:
             nouvelleListeAdjacence.ajouterElement(listeElements.tete->suivant->element);
             listeElements.ajouterElement(nouvelElement);
         }
+        ListesAdjacence.push_back(nouvelleListeAdjacence);
         //faut faire une nouvelle liste d'adjacence ou la tete est ce nouvel element
         //Il faut l'ajouter à la fin de toutes les listes d'adjacence des elements qui vont etre adjacent à ce nouvel element. Normalement puisqu'il y a pas de conflit avec le nouvel element, il y a pas d'element au moment de l'ajout qui n'est pas adjacent au nouvel element.
     }
@@ -157,12 +158,15 @@ public:
      */
     Arete<Element> premiereArete(const Element& elementTraite) const {
         for (const ListeChainee<Element>& listeElements : ListesAdjacence) {
-            if (listeElements.tete->suivant->element == elementTraite) {
-                return Arete<Element>(listeElements.tete->suivant->element,
+            if (listeElements.tete->suivant != nullptr && listeElements.tete->suivant->element == elementTraite) {
+                if (listeElements.tete->suivant->suivant != nullptr) {
+                    return Arete<Element>(listeElements.tete->suivant->element,
                     listeElements.tete->suivant->suivant->element);
+                }
+                return Arete<Element>();
             }
         }
-        std::cout << "T'es dans premiereArete. T'es pas du tout sense te rendre ici dans le code, y'a une erreur qqpart dans le parcourt du graphe.."; //faire en sorte que si on se rend ici ya un return de qqchose pareil
+        std::cout << "T'es dans premiereArete. Pas de liste d'adjacence pour cet element T'es pas du tout sense te rendre ici dans le code, y'a une erreur qqpart dans le parcourt du graphe.."; //faire en sorte que si on se rend ici ya un return de qqchose pareil
         return Arete<Element>(); //Arete d'elements que nous avons defini comme NULL, sensé causer une erreur plus loin.
     }
     bool estArete(const Arete<Element>& areteTraitee) const {
