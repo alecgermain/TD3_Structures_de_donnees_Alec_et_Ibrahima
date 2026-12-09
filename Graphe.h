@@ -14,7 +14,7 @@ struct NoeudListeChainee {
         suivant(noeudSuivant) {}
     NoeudListeChainee(NoeudListeChainee *noeudSuivant = nullptr) : suivant(noeudSuivant) {}
     NoeudListeChainee(const NoeudListeChainee& noeudCopy) = delete; //Eviter la copie des noeuds evite beaucoup de problemes potentiels.
-    NoeudListeChainee(const NoeudListeChainee&& noeudDeplacement) : element(std::move(noeudDeplacement.element)) {} //faire qqchose pour suivant ? // Cependant pertinent d'implementer un constructeur par deplacement pour pouvoir quand meme stocker des noeuds dans un vecteur avec push_back (push_back doit forcement utiliser un constructeur par copie ou un constructeur par deplacement)
+    //NoeudListeChainee(const NoeudListeChainee&& noeudDeplacement) : element(std::move(noeudDeplacement.element)) {} //faire qqchose pour suivant ? // Cependant pertinent d'implementer un constructeur par deplacement pour pouvoir quand meme stocker des noeuds dans un vecteur avec push_back (push_back doit forcement utiliser un constructeur par copie ou un constructeur par deplacement)
     //Pas besoin de destructeur ?
 };
 
@@ -41,6 +41,7 @@ struct ListeChainee {
             delete courant;
         }
     }
+    ListeChainee& operator=(const ListeChainee&) = delete;
     void ajouterElement(const Element& nouvelElement) {
         queue = queue->suivant = new NoeudListeChainee<Element>(nouvelElement);
     }
@@ -174,18 +175,32 @@ public:
         return Arete<Element>(); //Arete d'elements que nous avons defini comme NULL, sensé causer une erreur plus loin.
     }
     bool estArete(const Arete<Element>& areteTraitee) const {
-        for (ListeChainee<Element> listeElements : ListesAdjacence) {
-            if (listeElements.tete->suivant->element == areteTraitee.element1) {
-                listeElements.courant = listeElements.tete->suivant;
-                while (listeElements.courant != nullptr) { //je pense que ca marche pcq le cas ou courant == nullptr est apres etre passe dans la queue car queue->suivant = nullptr. Version precedente while (listeElements.queue != listeElements.courant) {
-                    if (listeElements.courant->element == areteTraitee.element2) {
-                        return true;
-                    }
-                    listeElements.courant = listeElements.courant->suivant;
-                }
+        for (const ListeChainee<Element>& liste : ListesAdjacence) {
+            if (liste.tete->suivant == nullptr)
+                continue;
+            if (!(liste.tete->suivant->element == areteTraitee.element1))
+                continue;
+            NoeudListeChainee<Element>* courant = liste.tete->suivant;
+            while (courant != nullptr) {
+                if (courant->element == areteTraitee.element2)
+                    return true;
+                courant = courant->suivant;
             }
         }
         return false;
+    }
+        // for (const ListeChainee<Element>& listeElements : ListesAdjacence) {
+        //     if (listeElements.tete->suivant->element == areteTraitee.element1) {
+        //         listeElements.courant = listeElements.tete->suivant;
+        //         while (listeElements.courant != nullptr) { //je pense que ca marche pcq le cas ou courant == nullptr est apres etre passe dans la queue car queue->suivant = nullptr. Version precedente while (listeElements.queue != listeElements.courant) {
+        //             if (listeElements.courant->element == areteTraitee.element2) {
+        //                 return true;
+        //             }
+        //             listeElements.courant = listeElements.courant->suivant;
+        //         }
+        //     }
+        // }
+        // return false;
     }
     Arete<Element> prochaineArete(Arete<Element> areteActuelle) const {
         for (ListeChainee<Element> listeElements : ListesAdjacence) {
