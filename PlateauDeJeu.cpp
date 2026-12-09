@@ -23,8 +23,7 @@ const Vaisseau &PlateauDeJeu::trouverVaisseau(const std::string &vaisseauCherche
             return vaisseau;
         }
     }
-    Vaisseau vaisseauNull = Vaisseau();
-    return vaisseauNull; // Planete que nous avons definie comme NULL, sensé causer une erreur plus loin.
+    return vaisseauNullPlateau; // Planete que nous avons definie comme NULL, sensé causer une erreur plus loin.
 }
 
 const Planete &PlateauDeJeu::trouverPlanete(const std::string &planeteCherchee) const
@@ -36,8 +35,7 @@ const Planete &PlateauDeJeu::trouverPlanete(const std::string &planeteCherchee) 
             return planete;
         }
     }
-    Planete planeteNull = Planete();
-    return planeteNull; // Planete que nous avons definie comme NULL, sensé causer une erreur plus loin.
+    return planeteNullPlateau; // Planete que nous avons definie comme NULL, sensé causer une erreur plus loin.
 }
 
 float PlateauDeJeu::calculerDistance(const Planete& planete1, const Planete& planete2) const {
@@ -112,12 +110,20 @@ bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &
     {
         Planete planeteRetire = file.front(); // pas sur du &
         file.pop();
-        if (vaisseauTrajet.getCapaciteCarburant() >= calculerDistance(planeteDepart, planeteRetire)) { //action(s) de prévisite
-            if (planeteRetire == planeteArrivee) {
-                return true;
-            }
-            //planetesAccessibles.push_back(&planeteRetire);
+        
+        // if (vaisseauTrajet.getCapaciteCarburant() >= calculerDistance(planeteDepart, planeteRetire)) { //action(s) de prévisite
+        //     if (planeteRetire == planeteArrivee) {
+        //         return true;
+        //     }
+        //     //planetesAccessibles.push_back(&planeteRetire);
+        // }
+        if (calculerDistance(planeteDepart, planeteRetire) > vaisseauTrajet.getCapaciteCarburant()) {
+            continue;
         }
+        if (planeteRetire == planeteArrivee) {
+            return true;
+        }
+
         for (Arete<Planete> areteCourante = grapheDePlanetes.premiereArete(planeteRetire); grapheDePlanetes.estArete(areteCourante);
              areteCourante = grapheDePlanetes.prochaineArete(areteCourante))
         {

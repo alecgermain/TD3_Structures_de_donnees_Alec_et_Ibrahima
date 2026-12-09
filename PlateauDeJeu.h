@@ -17,6 +17,8 @@ class PlateauDeJeu {
     std::string conflits;
     Graphe<Planete> grapheDePlanetes;
     std::string fichierPlanetesCharge;
+    Vaisseau vaisseauNullPlateau = Vaisseau();
+    Planete planeteNullPlateau = Planete();
     // std::vector<std::string> conflits; //faut stocker les conflits d'une manière ou d'une autre parce qu'on doit les afficher avec la méthode afficherPlanetesVaisseauxConflits, pourrait être une map mais ça occuperait plus d'espace nan ?
     void ajouterVaisseau(const Vaisseau& nouveauVaisseau); //en privé car sera seulement utilisé par chargerVaisseaux
     void ajouterPlanete(const Planete& nouvellePlanete); //en privé car sera seulement utilisé par chargerPlanetes
