@@ -48,7 +48,7 @@ struct ListeChainee {
         courant = tete;
         while (courant->suivant != queue) {
             if (courant->suivant->element == elementASupprimer) {
-                Element* ptrTemp = courant->suivant;
+                NoeudListeChainee<Element>* ptrTemp = courant->suivant;
                 courant->suivant = courant->suivant->suivant;
                 delete ptrTemp;
             }
