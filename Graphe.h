@@ -78,15 +78,16 @@ struct Arete {
 template <typename Element>
 class Graphe { //a la toute fin, verifier quelle methodes devrait etre publiques et lesquelles devraient etre privees et modifier convenablement
     std::vector<ListeChainee<Element>> ListesAdjacence;
-    std::vector<const Element*> ElementsMarques; //voir si on l'utilise, irait avec marquerElement et enlevermarques si c'est le cas. En vrai jpense que juste on va trouver un moyen de marquer localement à chaque méthode.
+    std::vector<Element> ElementsMarques; //voir si on l'utilise, irait avec marquerElement et enlevermarques si c'est le cas. En vrai jpense que juste on va trouver un moyen de marquer localement à chaque méthode.
 public:
     Graphe() = default;
-    ~Graphe() {
-        for (int i = 0; i < ElementsMarques.size(); i++) {
-            delete ElementsMarques[i];
-        }
+    ~Graphe() = default;
+    // {
+        // for (int i = 0; i < ElementsMarques.size(); i++) {
+        //     delete ElementsMarques[i];
+        // }
         //Normalement la destruction de ListesAdjacence se fait tres bien toute seule en appelant pour chaque element du vecteur le ~ListeChainee() que j'ai implemente.
-    }
+    // }
     const std::vector<ListeChainee<Element>>& getListesAdjacence() {
         return ListesAdjacence;
     }
@@ -106,10 +107,10 @@ public:
     int compterElements() {
         return ListesAdjacence.size();
     }
-    bool estMarque(const Element& ElementMarque) {
+    bool estMarque(const Element& elementMarque) {
         // for (/*const*/ Element* element : ElementsMarques) {
-        for (const Element* element : ElementsMarques) {
-            if (ElementMarque == *element) {
+        for (const Element& element : ElementsMarques) {
+            if (elementMarque == element) {
                 return true;
             }
         }
@@ -138,22 +139,22 @@ public:
                      "une erreur de code (a but de deboguage uniquement)\n";
         return false;
     }
-    void marquerElement(const Element& ElementAMarquer) { //la job de ses deux fonctions pourrait être faite dans les fonctions directement, voir ce qui est mieux
-        if (!estMarque(ElementAMarquer)) {
-            const Element* ptrElementAMarquer = &ElementAMarquer;
-            ElementsMarques.emplace_back(ptrElementAMarquer);
+    void marquerElement(const Element& elementAMarquer) { //la job de ses deux fonctions pourrait être faite dans les fonctions directement, voir ce qui est mieux
+        if (!estMarque(elementAMarquer)) {
+            ElementsMarques.push_back(elementAMarquer);
         }
         //si l'element n'est pas deja dans le vecteur d'element marques : l'ajouter
     }
     void enleverMarques() { //la job de ses deux fonctions pourrait être faite dans les fonctions directement, voir ce qui est mieux
-        if (ElementsMarques.empty()) {
-            return;
-        }
-        // for (Element* element : ElementsMarques) {
-        for (int i = ElementsMarques.size() - 1; i >= 0; i--) {
-            delete ElementsMarques[i];
-            ElementsMarques.pop_back(); //complexite de O(1), mais comme on le fait n fois, complexite de O(n).
-        }
+        ElementsMarques.clear();
+        // if (ElementsMarques.empty()) {
+        //     return;
+        // }
+        // // for (Element* element : ElementsMarques) {
+        // for (int i = ElementsMarques.size() - 1; i >= 0; i--) {
+        //     delete ElementsMarques[i];
+        //     ElementsMarques.pop_back(); //complexite de O(1), mais comme on le fait n fois, complexite de O(n).
+        // }
         //si le vecteur d'element marques n'est pas vide : le vider
     }
     /*
