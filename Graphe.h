@@ -257,7 +257,24 @@ public:
         //parcours les listes d'adjacence et quand la tete est la meme que la tete d'un des element : verifier si l'autre
         //element est la et si oui l'enlever de la liste
     }
-    void methodeDesSecteurs() { //à renommer et implémenter, pour l'instant jsp trop
-        //...
+    void delimiterSecteur() { //à renommer et implémenter, pour l'instant jsp trop
+        enleverMarques();
+        std::queue<Element> file; //file d'element ou de pointeur vers des elements ? a determiner
+        const Element& elementDepart = planetes[0]; //Ce n'est pas forcement important par quelle planete on commence, on va commencer par la premiere du vecteur planetes.
+        file.push(planeteDepart);
+        grapheDePlanetes.marquerElement(planeteDepart);
+        while (!file.empty()) {
+            Planete& planeteRetire = file.front(); //pas sur du &
+            file.pop();
+            //action(s) de previsite
+            for (Arete<Planete> areteCourante = grapheDePlanetes.premiereArete(planeteRetire); grapheDePlanetes.estArete(areteCourante);
+                areteCourante = grapheDePlanetes.prochaineArete(areteCourante)) {
+                if (!grapheDePlanetes.estMarque(areteCourante.element2)) {
+                    grapheDePlanetes.marquerElement(areteCourante.element2); //tous les /*...*/ sont le mm element
+                    file.push(areteCourante.element2);
+                }
+                }
+            //action(s) de postvisite
+        }
     }
 };
