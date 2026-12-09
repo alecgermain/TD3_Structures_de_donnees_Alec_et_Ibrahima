@@ -107,7 +107,8 @@ bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &
     grapheDePlanetes.enleverMarques();
     std::queue<Planete> file; // file d'element ou de pointeur vers des elements ? a determiner
     file.push(planeteDepart);
-    grapheDePlanetes.marquerElement(planeteDepart);
+    Planete planeteTemp = planeteDepart;
+    grapheDePlanetes.marquerElement(planeteTemp);
     while (!file.empty())
     {
         Planete &planeteRetire = file.front(); // pas sur du &

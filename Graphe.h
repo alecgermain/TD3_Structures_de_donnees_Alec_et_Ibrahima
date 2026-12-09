@@ -77,7 +77,7 @@ struct Arete {
 template <typename Element>
 class Graphe { //a la toute fin, verifier quelle methodes devrait etre publiques et lesquelles devraient etre privees et modifier convenablement
     std::vector<ListeChainee<Element>> ListesAdjacence;
-    std::vector<Element*> ElementsMarques; //voir si on l'utilise, irait avec marquerElement et enlevermarques si c'est le cas. En vrai jpense que juste on va trouver un moyen de marquer localement à chaque méthode.
+    std::vector<const Element*> ElementsMarques; //voir si on l'utilise, irait avec marquerElement et enlevermarques si c'est le cas. En vrai jpense que juste on va trouver un moyen de marquer localement à chaque méthode.
 public:
     Graphe() = default;
     ~Graphe() {
