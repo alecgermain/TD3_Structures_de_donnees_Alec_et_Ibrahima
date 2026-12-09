@@ -194,6 +194,18 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
 void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, const std::string &planete1,
                                                   const std::string &planete2, std::fstream &os) const
 {
+   
+     const Planete& planeteDepart = trouverPlanete(planete1);
+    const Planete& planeteArrivee = trouverPlanete(planete2);
+    const Vaisseau& vaisseauTrajet = trouverVaisseau(vaisseau);
+
+    os << "ROUTE 3\n";
+    os << "PLANETES " << fichierPlanetes << "\n";
+    os << "VAISSEAU " << vaisseauTrajet.getNomModele()
+       << " " << vaisseauTrajet.getCapaciteCarburant() << "\n";
+    os << "DEPART " << planete1 << "\n";
+    os << "ARRIVEE " << planete2 << "\n";
+
 }
 
 void PlateauDeJeu::appliquerConflit(const std::string &nation1, const std::string &nation2)
