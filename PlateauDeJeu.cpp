@@ -38,6 +38,11 @@ const Planete &PlateauDeJeu::trouverPlanete(const std::string &planeteCherchee) 
     return Planete(); // Planete que nous avons definie comme NULL, sensé causer une erreur plus loin.
 }
 
+float PlateauDeJeu::calculerDistance(const Planete& planete1, const Planete& planete2) const {
+    return std::sqrt((planete2.getX().value() - planete1.getX().value()) * (planete2.getX().value() - planete1.getX().value()) +
+        (planete2.getY().value() - planete1.getY().value()) * (planete2.getY().value() - planete1.getY().value()));
+}
+
 void PlateauDeJeu::chargerPlanetes(std::ifstream &is)
 {
     std::string ligne;
@@ -100,9 +105,8 @@ bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &
     {
         Planete &planeteRetire = file.front(); // pas sur du &
         file.pop();
-        if (vaisseauTrajet.getCapaciteCarburant() > std::sqrt(planeteRetire.getX().value() * planeteRetire.getX().value() +
-                                                              planeteArrivee.getY().value() * planeteRetire.getY().value()))
-        { // action(s) de prévisite
+        if (vaisseauTrajet.getCapaciteCarburant() >= std::sqrt(planeteRetire.getX().value() * planeteRetire.getX().value() +
+                planeteArrivee.getY().value() * planeteRetire.getY().value())) { //action(s) de prévisite
             return true;
         }
         for (Arete<Planete> areteCourante = grapheDePlanetes.premiereArete(planeteRetire); grapheDePlanetes.estArete(areteCourante);
@@ -232,47 +236,48 @@ void PlateauDeJeu::afficherSecteurs(const std::string &vaisseau, std::fstream &o
     if (vaisseauTrajet == vaisseauNull)
     { // voudrait dire que trouverPlanete a pas trouve de planete du bon nom ou que trouverVaisseau a pas trouve de vaisseau du bon nom.
         std::cout << "Vaisseau inexistant sur le plateau de jeu.\n";
+        return;
     }
     grapheDePlanetes.enleverMarques();
-    std::vector<Graphe<Planete>> secteurs; // chaque secteur est un sous-graphe, c'est a dire un graphe qui est une sous-partie du gros graphe
-    std::queue<Planete> file;              // file d'element ou de pointeur vers des elements ? a determiner
-    // const Planete& planeteDepart = planetes[0]; //Ce n'est pas forcement important par quelle planete on commence, on va commencer par la premiere du vecteur planetes.
-    for (int i = 0; i < planetes.size(); i++)
-    {
-        const Planete &planeteTraitee = planetes[i];
-        if (!grapheDePlanetes.estMarque(planeteTraitee))
-        {
-            // file.push(planeteTraitee);
-            grapheDePlanetes.marquerElement(planeteTraitee);
-            // // while (!file.empty()) {
-            // const Planete& planeteDepart = file.front(); //pas sur du const et du &
-            // file.pop(); // Pas besoin de traiter la planete de depart, servirait a rien de la push et la pop directement.
-            //
-            // debut action(s) de previsite
+    std::vector<Graphe<Planete>> secteurs; //chaque secteur est un sous-graphe, c'est a dire un graphe qui est une sous-partie du gros graphe
+    std::queue<Planete> file; //file d'element ou de pointeur vers des elements ? a determiner
+    //const Planete& planeteDepart = planetes[0]; //Ce n'est pas forcement important par quelle planete on commence, on va commencer par la premiere du vecteur planetes.
+    for (int i = 0; i < planetes.size(); i++) {
+        const Planete& planeteTraitee = planetes[i];
+        if (!grapheDePlanetes.estMarque(planeteTraitee)) {
             Graphe<Planete> grapheDuSecteur;
-            grapheDuSecteur.ajouterElement(planeteTraitee);
-            // fin action(s) de previsite
-            for (Arete<Planete> areteCourante = grapheDePlanetes.premiereArete(planeteTraitee);
-                 grapheDePlanetes.estArete(areteCourante); areteCourante = grapheDePlanetes.prochaineArete(areteCourante))
-            {
-                if (!grapheDePlanetes.estMarque(areteCourante.element2) && ar)
-                {
-                    grapheDePlanetes.marquerElement(areteCourante.element2);
-                    file.push(areteCourante.element2);
-                }
-            }
-            // debut action(s) de postvisite
-            while (!file.empty())
-            {
-                // verifier si file.front() a un conflit existant avec une planete qui est deja dans le secteur. Si oui, grapheDuSecteur.nouveauConflit()...
-                grapheDuSecteur.ajouterElement(file.front());
+            file.push(planeteTraitee);
+            grapheDePlanetes.marquerElement(planeteTraitee);
+            while (!file.empty()) {
+                const Planete& planeteDepart = file.front(); //pas sur du const et du &
                 file.pop();
-            }
+                // debut action(s) de previsite
+                //verifier si file.front() a un conflit existant avec une planete qui est deja dans le secteur. Si oui, grapheDuSecteur.nouveauConflit()...
+                grapheDuSecteur.ajouterElement(planeteDepart);
+                // fin action(s) de previsite
+                for (Arete<Planete> areteCourante = grapheDePlanetes.premiereArete(planeteDepart);
+                    grapheDePlanetes.estArete(areteCourante); areteCourante = grapheDePlanetes.prochaineArete(areteCourante)) {
+                        if (!grapheDePlanetes.estMarque(areteCourante.element2) && vaisseauTrajet.getCapaciteCarburant() >=
+                                calculerDistance(areteCourante.element1, areteCourante.element2)) {
+                            grapheDePlanetes.marquerElement(areteCourante.element2);
+                            file.push(areteCourante.element2);
+                        }
+                    }
+                // debut action(s) de postvisite
 
-            // fin action(s) de postvisite
-            // }
+                //fin action(s) de postvisite
+            }
+            //afficher avec un std::cout et faire l'ecriture dans le fichier si il y a un fichier
+            std::ostringstream os;
+            os << "SECTEUR " << grapheDuSecteur.compterElements();
+            for () {
+                os << grapheDuSecteur. << " ";
+            }
+            os << "\n";
         }
     }
+// POUR ?2 ET ?3 : os << "PLANETES " << /*nom du fichier chargé de base + \n <<*/ "VAISSEAU " << vaisseauTrajet.getNomModele() << " " << vaisseauTrajet.getCapaciteCarburant() << "\nDEPART " << ;
+// AUSSI VA FALLOIR MODIFIER LA METHODE DES NATIONS PCQ JE VIENS DE REALISER QU'UNE NATION PEUT ETRE SUR PLUSIEURS PLANETES
 }
 
 void PlateauDeJeu::afficherPlanetesVaisseauxConflits() const
