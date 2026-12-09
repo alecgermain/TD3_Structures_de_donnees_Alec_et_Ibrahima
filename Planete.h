@@ -22,5 +22,6 @@ public:
     const std::string& getNation() const;
     float getPrixEssenceParDistance() const;
     bool operator==(const Planete& planeteComparaison) const;
+    bool operator<(const Planete& planeteComparaison) const; //Pour utilisation de std::map (ordre alphabetique des noms de planete)
     void afficherInfos() const; //pourrait aussi etre un string qui est retourné
 };

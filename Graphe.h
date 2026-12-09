@@ -14,7 +14,7 @@ struct NoeudListeChainee {
         suivant(noeudSuivant) {}
     NoeudListeChainee(NoeudListeChainee *noeudSuivant = nullptr) : suivant(noeudSuivant) {}
     NoeudListeChainee(const NoeudListeChainee& noeudCopy) = delete; //Eviter la copie des noeuds evite beaucoup de problemes potentiels.
-    NoeudListeChainee(const NoeudListeChainee&& noeudDeplacement) : element(std::move(noeudDeplacement.element)) //faire qqchose pour suivant ? {} // Cependant pertinent d'implementer un constructeur par deplacement pour pouvoir quand meme stocker des noeuds dans un vecteur avec push_back (push_back doit forcement utiliser un constructeur par copie ou un constructeur par deplacement)
+    NoeudListeChainee(const NoeudListeChainee&& noeudDeplacement) : element(std::move(noeudDeplacement.element)) {} //faire qqchose pour suivant ? // Cependant pertinent d'implementer un constructeur par deplacement pour pouvoir quand meme stocker des noeuds dans un vecteur avec push_back (push_back doit forcement utiliser un constructeur par copie ou un constructeur par deplacement)
     //Pas besoin de destructeur ?
 };
 
@@ -135,9 +135,9 @@ public:
         return false;
     }
     void marquerElement(const Element& ElementAMarquer) { //la job de ses deux fonctions pourrait être faite dans les fonctions directement, voir ce qui est mieux
-        if (!estMarque()) {
-            Element* ptrElementAMarquer = &ElementAMarquer;
-            ElementsMarques.push_back(ptrElementAMarquer);
+        if (!estMarque(ElementAMarquer)) {
+            const Element* ptrElementAMarquer = &ElementAMarquer;
+            ElementsMarques.emplace_back(ptrElementAMarquer);
         }
         //si l'element n'est pas deja dans le vecteur d'element marques : l'ajouter
     }
@@ -155,7 +155,7 @@ public:
     /*
      * Les prochaines methodes privees servent à faire des actions sur les aretes pour parcourir le graphe
      */
-    const Arete<Element>& premiereArete(const Element& elementTraite) const {
+    Arete<Element> premiereArete(const Element& elementTraite) const {
         for (const ListeChainee<Element>& listeElements : ListesAdjacence) {
             if (listeElements.tete->suivant->element == elementTraite) {
                 return Arete<Element>(listeElements.tete->suivant->element,
@@ -179,7 +179,7 @@ public:
         }
         return false;
     }
-    const Arete<Element>& prochaineArete(Arete<Element> areteActuelle) const {
+    Arete<Element> prochaineArete(Arete<Element> areteActuelle) const {
         for (ListeChainee<Element> listeElements : ListesAdjacence) {
             if (listeElements.tete->suivant->element == areteActuelle.element1) {
                 listeElements.courant = listeElements.tete->suivant;
@@ -195,51 +195,51 @@ public:
         std::cout << "T'es dans prochaineArete. T'es pas du tout sense te rendre ici dans le code, y'a une erreur qqpart dans le parcourt du graphe.."; //faire en sorte que si on se rend ici ya un return de qqchose pareil
         return Arete<Element>(); //Arete d'elements que nous avons defini comme NULL, sensé causer une erreur plus loin.
     }
-    bool existeChemin(const float carburantVaisseau, const Element& element1, const Element& element2) /*const*/ { //le const depend si on modifie ElementsMarques ou si on le modifie pas
-        enleverMarques();
-        std::queue<Element> file; //file d'element ou de pointeur vers des elements ? a determiner
-        file.push(element1);
-        marquerElement(element1);
-        while (!file.empty()) {
-            Element& elementRetire = file.pop(); //pas sur du &
-            if (elementRetire == element2 && carburantVaisseau > (std::sqrt())) { //action(s) de prévisite
-                return true;
-            }
-            if
-            for (Arete<Element>& areteCourante = premiereArete(elementRetire); estArete(areteCourante);
-                areteCourante = prochaineArete(areteCourante)) {
-                if (!estMarque(areteCourante.element2)) {
-                    marquerElement(areteCourante.element2); //tous les /*...*/ sont le mm element
-                    file.push(areteCourante.element2);
-                }
-            }
-            //action(s) de postvisite
-        }
-        return false;
-
-        
-        // //action(s) de prévisite :
-        // //if... jsp ce que je fais la
-        // //fin action(s) de prévisite
-        // marquerElement(element1);
-        // for (/*Edge w = G.firstEdge(v); G.isEdge(w); w = G.next(w)*/) {
-        //     if () {
-        //
-        //         existeChemin(const float carburantVaisseau, const Element& element1, const Element& element2)
-        //     }
-        // }
-        // //j'imagine utilisation de sommetsAdjacentsVisites
-        // //action(s) de postvisite...
-        // //fin action(s) de postvisite
-    }
-    const Element& CheminPlusCourt(const float carburantVaisseau, const Element& element1, const Element& element2) /*const*/ { //le const depend si on modifie ElementsMarques ou si on le modifie pas
-        enleverMarques();
-        //...
-    }
-    const Element& CheminMoinsDispendieux(const float carburantVaisseau, const Element& element1, const Element& element2) /*const*/ { //le const depend si on modifie ElementsMarques ou si on le modifie pas
-        enleverMarques();
-        //...
-    }
+    // bool existeChemin(const float carburantVaisseau, const Element& element1, const Element& element2) /*const*/ { //le const depend si on modifie ElementsMarques ou si on le modifie pas
+    //     enleverMarques();
+    //     std::queue<Element> file; //file d'element ou de pointeur vers des elements ? a determiner
+    //     file.push(element1);
+    //     marquerElement(element1);
+    //     while (!file.empty()) {
+    //         Element& elementRetire = file.pop(); //pas sur du &
+    //         if (elementRetire == element2 && carburantVaisseau > (std::sqrt())) { //action(s) de prévisite
+    //             return true;
+    //         }
+    //         if
+    //         for (Arete<Element>& areteCourante = premiereArete(elementRetire); estArete(areteCourante);
+    //             areteCourante = prochaineArete(areteCourante)) {
+    //             if (!estMarque(areteCourante.element2)) {
+    //                 marquerElement(areteCourante.element2); //tous les /*...*/ sont le mm element
+    //                 file.push(areteCourante.element2);
+    //             }
+    //         }
+    //         //action(s) de postvisite
+    //     }
+    //     return false;
+    //
+    //
+    //     // //action(s) de prévisite :
+    //     // //if... jsp ce que je fais la
+    //     // //fin action(s) de prévisite
+    //     // marquerElement(element1);
+    //     // for (/*Edge w = G.firstEdge(v); G.isEdge(w); w = G.next(w)*/) {
+    //     //     if () {
+    //     //
+    //     //         existeChemin(const float carburantVaisseau, const Element& element1, const Element& element2)
+    //     //     }
+    //     // }
+    //     // //j'imagine utilisation de sommetsAdjacentsVisites
+    //     // //action(s) de postvisite...
+    //     // //fin action(s) de postvisite
+    // }
+    // const Element& CheminPlusCourt(const float carburantVaisseau, const Element& element1, const Element& element2) /*const*/ { //le const depend si on modifie ElementsMarques ou si on le modifie pas
+    //     enleverMarques();
+    //     //...
+    // }
+    // const Element& CheminMoinsDispendieux(const float carburantVaisseau, const Element& element1, const Element& element2) /*const*/ { //le const depend si on modifie ElementsMarques ou si on le modifie pas
+    //     enleverMarques();
+    //     //...
+    // }
     void nouveauConflit(const Element& element1, const Element& element2) /*const*/{ //verifier si on peut vrm mettre const quand on modifie pas le vecteur de liste d'adjacence mais on modifie l'interieur des elements du vecteur de listes d'adjacence
         for (ListeChainee<Element>& listeElements : ListesAdjacence) {
             if (listeElements.tete->suivant->element == element1) {
@@ -264,24 +264,24 @@ public:
         //parcours les listes d'adjacence et quand la tete est la meme que la tete d'un des element : verifier si l'autre
         //element est la et si oui l'enlever de la liste
     }
-    void delimiterSecteur() { //à renommer et implémenter, pour l'instant jsp trop
-        enleverMarques();
-        std::queue<Element> file; //file d'element ou de pointeur vers des elements ? a determiner
-        const Element& elementDepart = planetes[0]; //Ce n'est pas forcement important par quelle planete on commence, on va commencer par la premiere du vecteur planetes.
-        file.push(planeteDepart);
-        grapheDePlanetes.marquerElement(planeteDepart);
-        while (!file.empty()) {
-            Planete& planeteRetire = file.front(); //pas sur du &
-            file.pop();
-            //action(s) de previsite
-            for (Arete<Planete> areteCourante = grapheDePlanetes.premiereArete(planeteRetire); grapheDePlanetes.estArete(areteCourante);
-                areteCourante = grapheDePlanetes.prochaineArete(areteCourante)) {
-                if (!grapheDePlanetes.estMarque(areteCourante.element2)) {
-                    grapheDePlanetes.marquerElement(areteCourante.element2); //tous les /*...*/ sont le mm element
-                    file.push(areteCourante.element2);
-                }
-                }
-            //action(s) de postvisite
-        }
-    }
+    // void delimiterSecteur() { //à renommer et implémenter, pour l'instant jsp trop
+    //     enleverMarques();
+    //     std::queue<Element> file; //file d'element ou de pointeur vers des elements ? a determiner
+    //     const Element& elementDepart = planetes[0]; //Ce n'est pas forcement important par quelle planete on commence, on va commencer par la premiere du vecteur planetes.
+    //     file.push(planeteDepart);
+    //     grapheDePlanetes.marquerElement(planeteDepart);
+    //     while (!file.empty()) {
+    //         Planete& planeteRetire = file.front(); //pas sur du &
+    //         file.pop();
+    //         //action(s) de previsite
+    //         for (Arete<Planete> areteCourante = grapheDePlanetes.premiereArete(planeteRetire); grapheDePlanetes.estArete(areteCourante);
+    //             areteCourante = grapheDePlanetes.prochaineArete(areteCourante)) {
+    //             if (!grapheDePlanetes.estMarque(areteCourante.element2)) {
+    //                 grapheDePlanetes.marquerElement(areteCourante.element2); //tous les /*...*/ sont le mm element
+    //                 file.push(areteCourante.element2);
+    //             }
+    //             }
+    //         //action(s) de postvisite
+    //     }
+    // }
 };

@@ -23,7 +23,8 @@ const Vaisseau &PlateauDeJeu::trouverVaisseau(const std::string &vaisseauCherche
             return vaisseau;
         }
     }
-    return Vaisseau(); // Planete que nous avons definie comme NULL, sensé causer une erreur plus loin.
+    Vaisseau vaisseauNull = Vaisseau();
+    return vaisseauNull; // Planete que nous avons definie comme NULL, sensé causer une erreur plus loin.
 }
 
 const Planete &PlateauDeJeu::trouverPlanete(const std::string &planeteCherchee) const
@@ -35,7 +36,8 @@ const Planete &PlateauDeJeu::trouverPlanete(const std::string &planeteCherchee) 
             return planete;
         }
     }
-    return Planete(); // Planete que nous avons definie comme NULL, sensé causer une erreur plus loin.
+    Planete planeteNull = Planete();
+    return planeteNull; // Planete que nous avons definie comme NULL, sensé causer une erreur plus loin.
 }
 
 float PlateauDeJeu::calculerDistance(const Planete& planete1, const Planete& planete2) const {
@@ -111,7 +113,7 @@ bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &
         Planete &planeteRetire = file.front(); // pas sur du &
         file.pop();
         if (vaisseauTrajet.getCapaciteCarburant() >= calculerDistance(planeteDepart, planeteRetire)) { //action(s) de prévisite
-            planetesAccessibles.push_back(new Planete* planeteRetire);
+            planetesAccessibles.push_back(&planeteRetire);
         }
         for (Arete<Planete> areteCourante = grapheDePlanetes.premiereArete(planeteRetire); grapheDePlanetes.estArete(areteCourante);
              areteCourante = grapheDePlanetes.prochaineArete(areteCourante))

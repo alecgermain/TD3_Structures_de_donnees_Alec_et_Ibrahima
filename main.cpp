@@ -37,17 +37,11 @@ int main(int argc, char *argv[])
         std::string source;
         std::string destination;
 
-        flux >> operation >> parametre >> source >> destination;
+        flux >> operation;
 
-        if (operation == "?1")
+        if (operation == "#P")
         {
-            if (!plateau.existeChemin(parametre, source, destination))
-                std::cout << "Aucun Chemin\n";
-            else
-                std::cout << "Chemin Trouvé\n";
-        }
-        else if (operation == "#P")
-        {
+            flux >> parametre;
             std::ifstream fichierPlanetes(parametre);
             const std::string& nomFichierPlanetes = parametre;
 
@@ -59,8 +53,10 @@ int main(int argc, char *argv[])
 
             plateau.chargerPlanetes(fichierPlanetes, nomFichierPlanetes);
         }
-        else if (operation == "#V")
+
+        if (operation == "#V")
         {
+            flux >> parametre;
             std::ifstream fichierVaisseaux(parametre);
 
             if (!fichierVaisseaux)
@@ -71,47 +67,49 @@ int main(int argc, char *argv[])
 
             plateau.chargerVaisseaux(fichierVaisseaux);
         }
-        else if (operation == "?2")
+
+        if (operation == "?1")
+        {
+            flux >> parametre >> source >> destination;
+            if (!plateau.existeChemin(parametre, source, destination))
+                std::cout << "Aucun Chemin\n";
+            else
+                std::cout << "Chemin Trouvé\n";
+        }
+
+        if (operation == "?2")
         {
             fichierSortie.clear();
-            flux >> fichierSortie;
+            flux >> parametre >> source >> destination >> fichierSortie;
 
-            if (!fichierSortie.empty())
-            {
-                std::fstream sortie(fichierSortie, std::ios::out);
+            std::fstream sortie(fichierSortie, std::ios::out);
 
-                if (!sortie)
-                    std::cout << "Erreur : impossible de créer le fichier.\n";
-                else
-                {
-                    plateau.afficherCheminPlusCourt(parametre, source, destination, std::cout);
-                    plateau.afficherCheminPlusCourt(parametre, source, destination, sortie);
-                }
-            }
+            if (!sortie)
+                std::cout << "Erreur d'ouverture du fichier.\n";
             else
-                plateau.afficherCheminPlusCourt(parametre, source, destination, std::cout);
+            {
+                plateau.afficherCheminPlusCourt(parametre, source, destination, sortie);
+            }
+            sortie.close();
         }
-        else if (operation == "?3")
+
+        if (operation == "?3")
         {
             fichierSortie.clear();
-            flux >> fichierSortie;
+            flux >> parametre >> source >> destination >> fichierSortie;
 
-            if (!fichierSortie.empty())
-            {
-                std::fstream sortie(fichierSortie, std::ios::out);
+            std::fstream sortie(fichierSortie, std::ios::out);
 
-                if (!sortie)
-                    std::cout << "Erreur d'ouverture du fichier.\n";
-                else
-                {
-                    plateau.afficherCheminMoinsDispendieux(parametre, source, destination, std::cout);
-                    plateau.afficherCheminMoinsDispendieux(parametre, source, destination, sortie);
-                }
-            }
+            if (!sortie)
+                std::cout << "Erreur d'ouverture du fichier.\n";
             else
-                plateau.afficherCheminMoinsDispendieux(parametre, source, destination, std::cout);
+            {
+                plateau.afficherCheminMoinsDispendieux(parametre, source, destination, sortie);
+            }
+            sortie.close();
         }
-        else if (operation == "/")
+
+        if (operation == "/")
         {
             std::string nation1;
             std::string nation2;
@@ -119,27 +117,24 @@ int main(int argc, char *argv[])
             flux >> nation1 >> nation2;
             plateau.appliquerConflit(nation1, nation2);
         }
-        else if (operation == "!S")
+
+        if (operation == "!S")
         {
             fichierSortie.clear();
-            flux >> fichierSortie;
+            flux >> parametre >> fichierSortie;
 
-            if (!fichierSortie.empty())
-            {
-                std::fstream sortie(fichierSortie, std::ios::out);
+            std::fstream sortie(fichierSortie, std::ios::out);
 
-                if (!sortie)
-                    std::cout << "Erreur d'ouverture du fichier.\n";
-                else
-                {
-                    plateau.afficherSecteurs(parametre, std::cout);
-                    plateau.afficherSecteurs(parametre, sortie);
-                }
-            }
+            if (!sortie)
+                std::cout << "Erreur d'ouverture du fichier.\n";
             else
-                plateau.afficherSecteurs(parametre, std::cout);
+            {
+                plateau.afficherSecteurs(parametre, sortie);
+            }
+            sortie.close();
         }
-        else if (operation == "&")
+
+        if (operation == "&")
         {
             plateau.afficherPlanetesVaisseauxConflits();
         }
