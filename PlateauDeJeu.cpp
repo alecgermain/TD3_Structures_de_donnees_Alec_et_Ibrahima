@@ -512,7 +512,7 @@ void PlateauDeJeu::afficherSecteurs(const std::string &vaisseau, std::fstream &o
             file.push(planeteTraitee);
             grapheDePlanetes.marquerElement(planeteTraitee);
             while (!file.empty()) {
-                const Planete& planeteDepart = file.front(); //pas sur du const et du &
+                Planete planeteDepart = file.front(); //pas sur du const et du &
                 file.pop();
                 // debut action(s) de previsite
                 //verifier si file.front() a un conflit existant avec une planete qui est deja dans le secteur. Si oui, grapheDuSecteur.nouveauConflit()...
@@ -559,7 +559,7 @@ void PlateauDeJeu::afficherSecteurs(const std::string &vaisseau, std::fstream &o
             //afficher avec un std::cout et faire l'ecriture dans le fichier si il y a un fichier
             osTemp1 << "SECTEUR " << grapheDuSecteur.compterElements() << " ";
             for (int j = 0; j < grapheDuSecteur.compterElements(); j++) {
-                osTemp1 << grapheDuSecteur.getListesAdjacence()[i].tete->suivant->element.getNomPlanete() << " ";
+                osTemp1 << grapheDuSecteur.getListesAdjacence()[j].tete->suivant->element.getNomPlanete() << " ";
             }
             osTemp1 << "\n";
         }

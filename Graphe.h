@@ -46,20 +46,32 @@ struct ListeChainee {
         queue = queue->suivant = new NoeudListeChainee<Element>(nouvelElement);
     }
     void supprimerElement(const Element& elementASupprimer) {
-        courant = tete;
-        while (courant->suivant != queue) {
-            if (courant->suivant->element == elementASupprimer) {
-                NoeudListeChainee<Element>* ptrTemp = courant->suivant;
-                courant->suivant = courant->suivant->suivant;
-                delete ptrTemp;
+        NoeudListeChainee<Element>* precedent = tete;
+        while (precedent->suivant != nullptr) {
+            if (precedent->suivant->element == elementASupprimer) {
+                NoeudListeChainee<Element>* aSupprimer = precedent->suivant;
+                precedent->suivant = aSupprimer->suivant;
+                if (aSupprimer == queue) queue = precedent;
+                delete aSupprimer;
+            } else {
+                precedent = precedent->suivant;
             }
-            courant = courant->suivant;
         }
-        if (/*courant->suivant == queue && */courant->suivant->element == elementASupprimer) {
-            // NoeudListeChainee<Element> temp =
-            queue = courant;
-            delete courant->suivant;
-        }
+        courant = tete;
+        // courant = tete;
+        // while (courant->suivant != queue) {
+        //     if (courant->suivant->element == elementASupprimer) {
+        //         NoeudListeChainee<Element>* ptrTemp = courant->suivant;
+        //         courant->suivant = courant->suivant->suivant;
+        //         delete ptrTemp;
+        //     }
+        //     courant = courant->suivant;
+        // }
+        // if (/*courant->suivant == queue && */courant->suivant->element == elementASupprimer) {
+        //     // NoeudListeChainee<Element> temp =
+        //     queue = courant;
+        //     delete courant->suivant;
+        // }
     }
     //besoin d'autre chose ?
 };
@@ -267,26 +279,31 @@ public:
     //     //...
     // }
     void nouveauConflit(const Element& element1, const Element& element2) /*const*/{ //verifier si on peut vrm mettre const quand on modifie pas le vecteur de liste d'adjacence mais on modifie l'interieur des elements du vecteur de listes d'adjacence
-        for (ListeChainee<Element>& listeElements : ListesAdjacence) {
-            if (listeElements.tete->suivant->element == element1) {
-                listeElements.courant = listeElements.tete->suivant->suivant;
-                while (listeElements.queue != listeElements.courant) {
-                    if (listeElements.courant->element == element2) {
-                        listeElements.supprimerElement(listeElements.courant->element);
-                    }
-                    listeElements.courant = listeElements.courant->suivant;
-                }
-            }
-            if (listeElements.tete->suivant->element == element2) {
-                listeElements.courant = listeElements.tete->suivant->suivant;
-                while (listeElements.queue != listeElements.courant) {
-                    if (listeElements.courant->element == element1) {
-                        listeElements.supprimerElement(listeElements.courant->element);
-                    }
-                    listeElements.courant = listeElements.courant->suivant;
-                }
-            }
+        for (ListeChainee<Element>& liste : ListesAdjacence) {
+            const Element& sommet = liste.tete->suivant->element;
+            if (sommet == element1) liste.supprimerElement(element2);
+            else if (sommet == element2) liste.supprimerElement(element1);
         }
+        // for (ListeChainee<Element>& listeElements : ListesAdjacence) {
+        //     if (listeElements.tete->suivant->element == element1) {
+        //         listeElements.courant = listeElements.tete->suivant->suivant;
+        //         while (listeElements.queue != listeElements.courant) {
+        //             if (listeElements.courant->element == element2) {
+        //                 listeElements.supprimerElement(listeElements.courant->element);
+        //             }
+        //             listeElements.courant = listeElements.courant->suivant;
+        //         }
+        //     }
+        //     if (listeElements.tete->suivant->element == element2) {
+        //         listeElements.courant = listeElements.tete->suivant->suivant;
+        //         while (listeElements.queue != listeElements.courant) {
+        //             if (listeElements.courant->element == element1) {
+        //                 listeElements.supprimerElement(listeElements.courant->element);
+        //             }
+        //             listeElements.courant = listeElements.courant->suivant;
+        //         }
+        //     }
+        // }
         //parcours les listes d'adjacence et quand la tete est la meme que la tete d'un des element : verifier si l'autre
         //element est la et si oui l'enlever de la liste
     }
