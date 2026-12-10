@@ -233,7 +233,7 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
     ListeChainee<Planete> listeOptimisee = ListeChainee<Planete>();
     Planete planeteActuelle = planeteArrivee;
     // listeOptimisee.courant = listeOptimisee.tete->suivant;
-    while (listeOptimisee.queue->element != planeteDepart) {
+    while (!(listeOptimisee.queue->element == planeteDepart)) {
         for (int j = 0; j < sommetsOptimise.size(); j++) { // while ()
             // listeOptimisee.courant = listeOptimisee.tete->suivant;
             if (sommetsOptimise[j].planete == planeteActuelle) {

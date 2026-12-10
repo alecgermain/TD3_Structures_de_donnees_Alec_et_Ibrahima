@@ -3,6 +3,7 @@
 #include <vector>
 #include <queue>
 #include <cmath>
+#include <optional>
 
 
 template <typename Element> //dans le contexte de notre travail, les elements vont toujours etre des planetes je crois
