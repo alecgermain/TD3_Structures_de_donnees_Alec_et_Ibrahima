@@ -109,6 +109,22 @@ int main(int argc, char *argv[])
             sortie.close();
         }
 
+        if (operation == "?4")
+        {
+            fichierSortie.clear();
+            flux >> parametre >> source >> destination >> fichierSortie;
+
+            std::fstream sortie(fichierSortie, std::ios::out);
+
+            if (!sortie)
+                std::cout << "Erreur d'ouverture du fichier.\n";
+            else
+            {
+                plateau.afficherCheminMoinsDispendieuxLocation(parametre, source, destination, sortie);
+            }
+            sortie.close();
+        }
+
         if (operation == "/")
         {
             std::string nation1;

@@ -489,6 +489,11 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
     std::cout << osTemp1.str();
 }
 
+void PlateauDeJeu::afficherCheminMoinsDispendieuxLocation(const std::string& vaisseau, const std::string& planete1,
+        const std::string& planete2, std::fstream& os) {
+
+}
+
 void PlateauDeJeu::appliquerConflit(const std::string &nation1, const std::string &nation2)
 {
     // verifier si les nations sont bien correspondantes a des planetes du jeu
@@ -602,24 +607,24 @@ void PlateauDeJeu::afficherSecteurs(const std::string &vaisseau, std::fstream &o
         vaisseauTrajet.getNomModele() << " " << vaisseauTrajet.getCapaciteCarburant() << "\n";
 
     // Code de conflits de Ryso :
-    std::istringstream fluxConflits(conflits);
-    std::string nation1;
-    std::string mot;
-    std::string nation2;
-    while (fluxConflits >> nation1 >> mot >> nation2)
-    {
-        osTemp2 << "CONFLIT " << nation1 << " " << nation2 << "\n";
-    }
+    // std::istringstream fluxConflits(conflits);
+    // std::string nation1;
+    // std::string mot;
+    // std::string nation2;
+    // while (fluxConflits >> nation1 >> mot >> nation2)
+    // {
+    //     osTemp2 << "CONFLIT " << nation1 << " " << nation2 << "\n";
+    // }
 
     // Code de conflits de Alec :
-    // int positionPrecedente = 0;
-    // int positionActuelle;
-    // std::string conflit;
-    // while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
-    //     conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
-    //     positionPrecedente = positionActuelle + 1;
-    //     osTemp2 << "CONFLIT " << conflit << "\n";
-    // }
+    int positionPrecedente = 0;
+    int positionActuelle;
+    std::string conflit;
+    while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
+        conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
+        positionPrecedente = positionActuelle + 1;
+        osTemp2 << "CONFLIT " << conflit << "\n";
+    }
 
     os << osTemp2.str() << osTemp1.str(); //affiche dans le fichier
     std::cout << osTemp2.str() << osTemp1.str(); //affiche dans la console
