@@ -182,6 +182,7 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
     while (sommetsNonFixes.empty())
     { // ou while (sommetsFixes.size() < planetes.size()) {                      // for (int j = 0; j <= planetes.size(); j++) { //car le nombre de sommet a fixer est le nombre de sommets dans le vecteur de planetes
         // choisir un sommet w non fixé tel que T[w] soit minimal :
+        distanceMinimale = std::numeric_limits<float>::max();
         for (const Planete& planete : ensembleFrontiere)
         {
             if (T[planete] < distanceMinimale) {
@@ -345,6 +346,7 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
     while (!sommetsNonFixes.empty())
     { // ou while (sommetsFixes.size() < planetes.size()) {                      // for (int j = 0; j <= planetes.size(); j++) { //car le nombre de sommet a fixer est le nombre de sommets dans le vecteur de planetes
         // choisir un sommet w non fixé tel que T[w] soit minimal :
+        coutMinimal = std::numeric_limits<float>::max();
         for (const Planete& planete : planetes)
         {
             if (T[planete] < coutMinimal) {
