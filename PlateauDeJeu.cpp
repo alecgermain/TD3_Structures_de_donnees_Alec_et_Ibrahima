@@ -349,8 +349,8 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
         {
             if (T[planete] < coutMinimal) {
                 coutMinimal = T[planete];
+                planeteTraitee = planete;
             }
-            planeteTraitee = planete;
         }
         // Planete* ptrPlaneteTraitee = &planeteTraitee;
         // supprimer w des sommets non fixés :
@@ -395,19 +395,45 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
 
     //Fabrication de la liste chainee de la planete de depart a la planete d'arrivee :
     //boucle... Si element == la planete de depart, nouvel element de depart est son suivant. meme boucle... si element == la planete de depart, nouvel element de depart est son suivant. Faire ca jusqu'a ce que element == element de fin.
-    ListeChainee<Planete> listeOptimisee = ListeChainee<Planete>();
-    Planete planeteActuelle = planeteArrivee;
+    // ListeChainee<Planete> listeOptimisee = ListeChainee<Planete>();
+    // Planete planeteActuelle = planeteArrivee;
     // listeOptimisee.courant = listeOptimisee.tete->suivant;
-    while (listeOptimisee.queue->element != planeteDepart) {
-        for (int j = 0; j < sommetsOptimise.size(); j++) { // while ()
-            // listeOptimisee.courant = listeOptimisee.tete->suivant;
-            if (sommetsOptimise[j].element == planeteActuelle) {
-                listeOptimisee.ajouterElement(sommetsOptimise[j].element);
-                if (sommetsOptimise[j].precedent.has_value()) {
-                    planeteActuelle = sommetsOptimise[j].precedent.value();
-                }
+    // while (listeOptimisee.queue->element != planeteDepart) {
+    //     for (int j = 0; j < sommetsOptimise.size(); j++) { // while ()
+    //         // listeOptimisee.courant = listeOptimisee.tete->suivant;
+    //         if (sommetsOptimise[j].element == planeteActuelle) {
+    //             listeOptimisee.ajouterElement(sommetsOptimise[j].element);
+    //             if (sommetsOptimise[j].precedent.has_value()) {
+    //                 planeteActuelle = sommetsOptimise[j].precedent.value();
+    //             }
+    //         }
+    //     }
+    // }
+
+    ListeChainee<Planete> listeOptimisee;
+    Planete planeteActuelle = planeteArrivee;
+    bool cheminTrouve = false;
+    for (int i = 0; i < sommetsOptimise.size(); i++) {
+        listeOptimisee.ajouterElement(planeteActuelle);
+        if (planeteActuelle == planeteDepart) {
+            cheminTrouve = true;
+            break;
+        }
+        bool predTrouve = false;
+        for (const Sommet<Planete>& sommet : sommetsOptimise) {
+            if (sommet.element == planeteActuelle && sommet.precedent.has_value()) {
+                planeteActuelle = sommet.precedent.value();
+                predTrouve = true;
+                break;
             }
         }
+        if (!predTrouve) {
+            break;
+        }
+    }
+    if (!cheminTrouve) {
+        std::cout << "Aucun chemin accessible entre ces deux planetes.\n";
+        return;
     }
 
     std::ostringstream osTemp1;
