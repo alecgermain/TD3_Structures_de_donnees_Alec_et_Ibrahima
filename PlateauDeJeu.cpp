@@ -375,7 +375,7 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
                             vaisseauTrajet.getCapaciteCarburant() >=
                                 calculerCout(planeteTraitee, listePlanetes.courant->element)) {
                         T[listePlanetes.courant->element] = T[planeteTraitee] +
-                            calculerDistance(planeteTraitee, listePlanetes.courant->element);
+                            calculerCout(planeteTraitee, listePlanetes.courant->element);
                         for (Sommet<Planete>& sommet : sommetsOptimise) {
                             if (sommet.element == listePlanetes.courant->element) {
                                 sommet.precedent = planeteTraitee;
