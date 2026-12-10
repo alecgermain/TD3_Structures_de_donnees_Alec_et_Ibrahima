@@ -37,8 +37,7 @@ public:
         const std::string& planete2, std::fstream& os);
     void afficherCheminMoinsDispendieux(const std::string& vaisseau, const std::string& planete1,
         const std::string& planete2, std::fstream& os);
-    void afficherCheminMoinsDispendieuxLocation(const std::string& vaisseau, const std::string& planete1,
-        const std::string& planete2, std::fstream& os);
+    void afficherCheminMoinsDispendieuxLocation(const std::string& planete1, const std::string& planete2, std::fstream& os);
     void appliquerConflit(const std::string& nation1, const std::string& nation2);
     void afficherSecteurs(const std::string& vaisseau, std::fstream& os);
     void afficherPlanetesVaisseauxConflits() const; //pourrait aussi etre appelée afficherTout()
