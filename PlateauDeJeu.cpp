@@ -78,8 +78,14 @@ void PlateauDeJeu::chargerVaisseaux(std::ifstream &is)
         std::istringstream fluxLigne(ligne);
         std::string nomModele;
         float capaciteCarburant;
-        fluxLigne >> nomModele >> capaciteCarburant;
-        Vaisseau nouveauVaisseau(nomModele, capaciteCarburant);
+        float prix_de_location =0.0;
+        fluxLigne >> nomModele >> capaciteCarburant   ;
+        if (fluxLigne >> prix_de_location)
+        {
+           
+        }
+        
+        Vaisseau nouveauVaisseau(nomModele, capaciteCarburant, prix_de_location);
         this->ajouterVaisseau(nouveauVaisseau);
     }
 }
