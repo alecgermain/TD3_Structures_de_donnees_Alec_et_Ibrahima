@@ -354,6 +354,10 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
                 planeteTraitee = planete;
             }
         }
+        if (coutMinimal == std::numeric_limits<float>::max())
+        {
+            break;
+        }
         // Planete* ptrPlaneteTraitee = &planeteTraitee;
         // supprimer w des sommets non fixés :
         for (int i = 0; i < sommetsNonFixes.size(); i++) {
