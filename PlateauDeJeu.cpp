@@ -347,7 +347,7 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
     { // ou while (sommetsFixes.size() < planetes.size()) {                      // for (int j = 0; j <= planetes.size(); j++) { //car le nombre de sommet a fixer est le nombre de sommets dans le vecteur de planetes
         // choisir un sommet w non fixé tel que T[w] soit minimal :
         coutMinimal = std::numeric_limits<float>::max();
-        for (const Planete& planete : planetes)
+        for (const Planete& planete : sommetsNonFixes)
         {
             if (T[planete] < coutMinimal) {
                 coutMinimal = T[planete];
@@ -369,7 +369,7 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
                     if (T[listePlanetes.courant->element] > T[planeteTraitee] +
                         calculerCout(planeteTraitee, listePlanetes.courant->element) &&
                             vaisseauTrajet.getCapaciteCarburant() >=
-                                calculerDistance(planeteTraitee, listePlanetes.courant->element)) {
+                                calculerCout(planeteTraitee, listePlanetes.courant->element)) {
                         T[listePlanetes.courant->element] = T[planeteTraitee] +
                             calculerDistance(planeteTraitee, listePlanetes.courant->element);
                         for (Sommet<Planete>& sommet : sommetsOptimise) {
