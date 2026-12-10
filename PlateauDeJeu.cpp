@@ -345,7 +345,7 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
     while (!sommetsNonFixes.empty())
     { // ou while (sommetsFixes.size() < planetes.size()) {                      // for (int j = 0; j <= planetes.size(); j++) { //car le nombre de sommet a fixer est le nombre de sommets dans le vecteur de planetes
         // choisir un sommet w non fixé tel que T[w] soit minimal :
-        for (const Planete& planete : ensembleFrontiere)
+        for (const Planete& planete : planetes)
         {
             if (T[planete] < coutMinimal) {
                 coutMinimal = T[planete];
@@ -376,16 +376,16 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
                                 break;
                             }
                         }
-                        bool dansFrontiere = false;
-                        for (const Planete& sommet : ensembleFrontiere) {
-                            if (listePlanetes.courant->element == sommet) {
-                                dansFrontiere = true;
-                                break;
-                            }
-                        }
-                        if (dansFrontiere == false) {
-                            ensembleFrontiere.push_back(listePlanetes.courant->element);
-                        }
+                        // bool dansFrontiere = false;
+                        // for (const Planete& sommet : ensembleFrontiere) {
+                        //     if (listePlanetes.courant->element == sommet) {
+                        //         dansFrontiere = true;
+                        //         break;
+                        //     }
+                        // }
+                        // if (dansFrontiere == false) {
+                        //     ensembleFrontiere.push_back(listePlanetes.courant->element);
+                        // }
                     }
                     listePlanetes.courant = listePlanetes.courant->suivant;
                 }
