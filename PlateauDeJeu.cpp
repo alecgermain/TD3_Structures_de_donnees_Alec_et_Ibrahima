@@ -460,7 +460,7 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
     while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
         conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
         positionPrecedente = positionActuelle + 1;
-        os << "CONFLIT " << conflit << "\n";
+        osTemp1 << "CONFLIT " << conflit << "\n";
     }
 
     // std::ostringstream osTemp;
