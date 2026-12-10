@@ -112,7 +112,7 @@ int main(int argc, char *argv[])
         if (operation == "?4")
         {
             fichierSortie.clear();
-            flux >> parametre >> source >> destination >> fichierSortie;
+            flux >> source >> destination >> fichierSortie;
 
             std::fstream sortie(fichierSortie, std::ios::out);
 
@@ -120,7 +120,7 @@ int main(int argc, char *argv[])
                 std::cout << "Erreur d'ouverture du fichier.\n";
             else
             {
-                plateau.afficherCheminMoinsDispendieuxLocation(parametre, source, destination, sortie);
+                plateau.afficherCheminMoinsDispendieuxLocation(source, destination, sortie);
             }
             sortie.close();
         }
