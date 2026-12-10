@@ -173,28 +173,35 @@ public:
     /*
      * Les prochaines methodes privees servent à faire des actions sur les aretes pour parcourir le graphe
      */
-    Arete<Element> premiereArete(const Element& elementTraite) const {
-        for (const ListeChainee<Element>& listeElements : ListesAdjacence) {
-            if (listeElements.tete->suivant != nullptr && listeElements.tete->suivant->element == elementTraite) {
-                if (listeElements.tete->suivant->suivant != nullptr) {
-                    return Arete<Element>(listeElements.tete->suivant->element,
-                    listeElements.tete->suivant->suivant->element);
-                }
-                return Arete<Element>();
+    std::optional<Arete<Element>> premiereArete(const Element& elementTraite) const {
+        for (const ListeChainee<Element>& liste : ListesAdjacence) {
+            auto* premier = liste.tete->suivant;
+            if (premier != nullptr && premier->element == elementTraite && premier->suivant != nullptr) {
+                return Arete<Element>(premier->element, premier->suivant->element);
             }
         }
-        std::cout << "T'es dans premiereArete. Pas de liste d'adjacence pour cet element T'es pas du tout sense te rendre ici dans le code, y'a une erreur qqpart dans le parcourt du graphe.."; //faire en sorte que si on se rend ici ya un return de qqchose pareil
-        return Arete<Element>(); //Arete d'elements que nous avons defini comme NULL, sensé causer une erreur plus loin.
+        return std::nullopt;
+        // for (const ListeChainee<Element>& listeElements : ListesAdjacence) {
+        //     if (listeElements.tete->suivant != nullptr && listeElements.tete->suivant->element == elementTraite) {
+        //         if (listeElements.tete->suivant->suivant != nullptr) {
+        //             return Arete<Element>(listeElements.tete->suivant->element,
+        //             listeElements.tete->suivant->suivant->element);
+        //         }
+        //         return Arete<Element>();
+        //     }
+        // }
+        // std::cout << "T'es dans premiereArete. Pas de liste d'adjacence pour cet element T'es pas du tout sense te rendre ici dans le code, y'a une erreur qqpart dans le parcourt du graphe.."; //faire en sorte que si on se rend ici ya un return de qqchose pareil
+        // return Arete<Element>(); //Arete d'elements que nous avons defini comme NULL, sensé causer une erreur plus loin.
     }
-    bool estArete(const Arete<Element>& areteTraitee) const {
+    bool estArete(const std::optional<Arete<Element>>& areteTraitee) const {
         for (const ListeChainee<Element>& liste : ListesAdjacence) {
             if (liste.tete->suivant == nullptr)
                 continue;
-            if (!(liste.tete->suivant->element == areteTraitee.element1))
+            if (!(liste.tete->suivant->element == areteTraitee.value().element1))
                 continue;
             NoeudListeChainee<Element>* courant = liste.tete->suivant;
             while (courant != nullptr) {
-                if (courant->element == areteTraitee.element2)
+                if (courant->element == areteTraitee.value().element2)
                     return true;
                 courant = courant->suivant;
             }
@@ -214,24 +221,41 @@ public:
         // }
         // return false;
     }
-    Arete<Element> prochaineArete(Arete<Element> areteActuelle) const {
-        for (ListeChainee<Element> listeElements : ListesAdjacence) {
-            if (listeElements.tete->suivant->element == areteActuelle.element1) {
-                listeElements.courant = listeElements.tete->suivant;
-                while (listeElements.courant != nullptr) {
-                    if (listeElements.courant->element == areteActuelle.element2) {
-                        if (listeElements.courant->suivant == nullptr) {
-                            return Arete<Element>();
-                        }
-                        return Arete<Element>(listeElements.tete->suivant->element,
-                    listeElements.courant->suivant->element);
+    std::optional<Arete<Element>> prochaineArete(const std::optional<Arete<Element>>& areteActuelle) const {
+        for (const ListeChainee<Element>& liste : ListesAdjacence) {
+            auto* premier = liste.tete->suivant;
+            if (premier == nullptr || !(premier->element == areteActuelle.value().element1)) {
+                continue;
+            }
+            auto* courant = premier->suivant;
+            while (courant != nullptr) {
+                if (courant->element == areteActuelle.value().element2) {
+                    if (courant->suivant == nullptr) {
+                        return std::nullopt;
                     }
-                    listeElements.courant = listeElements.courant->suivant;
+                    return Arete<Element>(premier->element, courant->suivant->element);
                 }
+                courant = courant->suivant;
             }
         }
-        std::cout << "T'es dans prochaineArete. T'es pas du tout sense te rendre ici dans le code, y'a une erreur qqpart dans le parcourt du graphe.."; //faire en sorte que si on se rend ici ya un return de qqchose pareil
-        return Arete<Element>(); //Arete d'elements que nous avons defini comme NULL, sensé causer une erreur plus loin.
+        return std::nullopt;
+        // for (ListeChainee<Element> listeElements : ListesAdjacence) {
+        //     if (listeElements.tete->suivant->element == areteActuelle.element1) {
+        //         listeElements.courant = listeElements.tete->suivant;
+        //         while (listeElements.courant != nullptr) {
+        //             if (listeElements.courant->element == areteActuelle.element2) {
+        //                 if (listeElements.courant->suivant == nullptr) {
+        //                     return Arete<Element>();
+        //                 }
+        //                 return Arete<Element>(listeElements.tete->suivant->element,
+        //             listeElements.courant->suivant->element);
+        //             }
+        //             listeElements.courant = listeElements.courant->suivant;
+        //         }
+        //     }
+        // }
+        // std::cout << "T'es dans prochaineArete. T'es pas du tout sense te rendre ici dans le code, y'a une erreur qqpart dans le parcourt du graphe.."; //faire en sorte que si on se rend ici ya un return de qqchose pareil
+        // return Arete<Element>(); //Arete d'elements que nous avons defini comme NULL, sensé causer une erreur plus loin.
     }
     // bool existeChemin(const float carburantVaisseau, const Element& element1, const Element& element2) /*const*/ { //le const depend si on modifie ElementsMarques ou si on le modifie pas
     //     enleverMarques();

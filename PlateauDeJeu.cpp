@@ -124,13 +124,13 @@ bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &
             return true;
         }
 
-        for (Arete<Planete> areteCourante = grapheDePlanetes.premiereArete(planeteRetire); grapheDePlanetes.estArete(areteCourante);
+        for (std::optional<Arete<Planete>> areteCourante = grapheDePlanetes.premiereArete(planeteRetire); grapheDePlanetes.estArete(areteCourante);
              areteCourante = grapheDePlanetes.prochaineArete(areteCourante))
         {
-            if (!grapheDePlanetes.estMarque(areteCourante.element2))
+            if (!grapheDePlanetes.estMarque(areteCourante.value().element2))
             {
-                grapheDePlanetes.marquerElement(areteCourante.element2); // tous les /*...*/ sont le mm element
-                file.push(areteCourante.element2);
+                grapheDePlanetes.marquerElement(areteCourante.value().element2); // tous les /*...*/ sont le mm element
+                file.push(areteCourante.value().element2);
             }
         }
         // action(s) de postvisite
@@ -544,12 +544,12 @@ void PlateauDeJeu::afficherSecteurs(const std::string &vaisseau, std::fstream &o
                     //     if (grapheDuSecteur.getListesAdjacence()[j].tete->suivant->element.getNation() == planeteDepart)
                 grapheDuSecteur.ajouterElement(planeteDepart);
                 // fin action(s) de previsite
-                for (Arete<Planete> areteCourante = grapheDePlanetes.premiereArete(planeteDepart);
+                for (std::optional<Arete<Planete>> areteCourante = grapheDePlanetes.premiereArete(planeteDepart);
                     grapheDePlanetes.estArete(areteCourante); areteCourante = grapheDePlanetes.prochaineArete(areteCourante)) {
-                        if (!grapheDePlanetes.estMarque(areteCourante.element2) && vaisseauTrajet.getCapaciteCarburant() >=
-                                calculerDistance(areteCourante.element1, areteCourante.element2)) {
-                            grapheDePlanetes.marquerElement(areteCourante.element2);
-                            file.push(areteCourante.element2);
+                        if (!grapheDePlanetes.estMarque(areteCourante.value().element2) && vaisseauTrajet.getCapaciteCarburant() >=
+                                calculerDistance(areteCourante.value().element1, areteCourante.value().element2)) {
+                            grapheDePlanetes.marquerElement(areteCourante.value().element2);
+                            file.push(areteCourante.value().element2);
                         }
                     }
                 // debut action(s) de postvisite
