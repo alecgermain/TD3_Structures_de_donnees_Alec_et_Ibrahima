@@ -444,24 +444,24 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
         vaisseauTrajet.getCapaciteCarburant() << "\n" << "DEPART " << planete1 << "\nARRIVEE " << planete2 << "\n";
 
     // Code de conflits de Ryso :
-    std::istringstream fluxConflits(conflits);
-    std::string nation1;
-    std::string mot;
-    std::string nation2;
-    while (fluxConflits >> nation1 >> mot >> nation2)
-    {
-        osTemp1 << "CONFLIT " << nation1 << " " << nation2 << "\n";
-    }
+    // std::istringstream fluxConflits(conflits);
+    // std::string nation1;
+    // std::string mot;
+    // std::string nation2;
+    // while (fluxConflits >> nation1 >> mot >> nation2)
+    // {
+    //     osTemp1 << "CONFLIT " << nation1 << " " << nation2 << "\n";
+    // }
 
     // Code de conflits de Alec :
-    // int positionPrecedente = 0;
-    // int positionActuelle = 0;
-    // std::string conflit;
-    // while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
-    //     conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
-    //     positionPrecedente = positionActuelle + 1;
-    //     os << "CONFLIT " << conflit << "\n";
-    // }
+    int positionPrecedente = 0;
+    int positionActuelle = 0;
+    std::string conflit;
+    while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
+        conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
+        positionPrecedente = positionActuelle + 1;
+        os << "CONFLIT " << conflit << "\n";
+    }
 
     // std::ostringstream osTemp;
     // for (int i = 0; i < sommetsOptimise.size(); i++) { // while ()
