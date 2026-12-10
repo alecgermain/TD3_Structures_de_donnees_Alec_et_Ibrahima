@@ -208,7 +208,7 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
                             calculerDistance(planeteTraitee, listePlanetes.courant->element);
                         for (Sommet<Planete>& sommet : sommetsOptimise) {
                             if (sommet.element == listePlanetes.courant->element) {
-                                sommet.suivant->element = planeteTraitee;
+                                sommet.precedent = planeteTraitee;
                                 break;
                             }
                         }
@@ -239,8 +239,9 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
             // listeOptimisee.courant = listeOptimisee.tete->suivant;
             if (sommetsOptimise[j].element == planeteActuelle) {
                 listeOptimisee.ajouterElement(sommetsOptimise[j].element);
-                planeteActuelle = sommetsOptimise[j].suivant->element;
-                // listeOptimisee.courant = listeOptimisee.courant->suivant;
+                if (sommetsOptimise[j].precedent.has_value()) {
+                    planeteActuelle = sommetsOptimise[j].precedent.value();
+                }
             }
         }
     }
@@ -371,7 +372,7 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
                             calculerDistance(planeteTraitee, listePlanetes.courant->element);
                         for (Sommet<Planete>& sommet : sommetsOptimise) {
                             if (sommet.element == listePlanetes.courant->element) {
-                                sommet.suivant->element = planeteTraitee;
+                                sommet.precedent = planeteTraitee;
                                 break;
                             }
                         }
@@ -402,10 +403,9 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
             // listeOptimisee.courant = listeOptimisee.tete->suivant;
             if (sommetsOptimise[j].element == planeteActuelle) {
                 listeOptimisee.ajouterElement(sommetsOptimise[j].element);
-                if (sommetsOptimise[j].suivant != nullptr) {
-                    planeteActuelle = sommetsOptimise[j].suivant->element;
+                if (sommetsOptimise[j].precedent.has_value()) {
+                    planeteActuelle = sommetsOptimise[j].precedent.value();
                 }
-                // listeOptimisee.courant = listeOptimisee.courant->suivant;
             }
         }
     }
