@@ -325,9 +325,7 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
     // ListeChainee<Planete> ListeCheminsOptimaux = ListeChainee<Planete>();
     // ListeCheminsOptimaux.ajouterElement(planeteDepart);
     std::vector<Planete> sommetsNonFixes = planetes;
-    std::vector<Planete> ensembleFrontiere;
-    //std::vector<Planete> sommetsFixes;
-    std::map<Planete, float> T;//float T[sommetsNonFixes.size()]; // Planete T[planetes.size()];
+    std::map<Planete, float> T;
     for (const Planete& planete : sommetsNonFixes)
     {
         T[planete] = std::numeric_limits<float>::max();
@@ -335,7 +333,6 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
     T[planeteDepart] = 0.0;
     float coutMinimal = std::numeric_limits<float>::max();
     Planete planeteTraitee = planeteDepart;
-    ensembleFrontiere.push_back(planeteTraitee);
     std::vector<Sommet<Planete>> sommetsOptimise; //Tous les sommets pointent vers le sommet par lequel on passe pour avoir le chemin le plus court vers le sommet de destination. (le sommet initial pointe vers lui-meme.
     for (const Planete& planete : planetes) {
         sommetsOptimise.emplace_back(planete); //emplace_back s'occupe de faire un push back en utilisant le constructeur par deplacement de NoeudListeChainee. Equivalent de push_back, mais pas besoin de specifier le type au complet.
@@ -373,7 +370,7 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
                     if (T[listePlanetes.courant->element] > T[planeteTraitee] +
                         calculerCout(planeteTraitee, listePlanetes.courant->element) &&
                             vaisseauTrajet.getCapaciteCarburant() >=
-                                calculerCout(planeteTraitee, listePlanetes.courant->element)) {
+                                calculerDistance(planeteTraitee, listePlanetes.courant->element)) {
                         T[listePlanetes.courant->element] = T[planeteTraitee] +
                             calculerCout(planeteTraitee, listePlanetes.courant->element);
                         for (Sommet<Planete>& sommet : sommetsOptimise) {
@@ -439,7 +436,7 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
     }
     if (!cheminTrouve) {
         std::cout << "Aucun chemin accessible entre ces deux planetes.\n";
-        return;
+        // return;
     }
 
     std::ostringstream osTemp1;
