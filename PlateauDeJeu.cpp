@@ -237,24 +237,24 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
         vaisseauTrajet.getCapaciteCarburant() << "\n" << "DEPART " << planete1 << "\nARRIVEE " << planete2 << "\n";
 
     // Code de conflits de Ryso :
-    std::istringstream fluxConflits(conflits);
-    std::string nation1;
-    std::string mot;
-    std::string nation2;
-    while (fluxConflits >> nation1 >> mot >> nation2)
-    {
-        osTemp1 << "CONFLIT " << nation1 << " " << nation2 << "\n";
-    }
+    // std::istringstream fluxConflits(conflits);
+    // std::string nation1;
+    // std::string mot;
+    // std::string nation2;
+    // while (fluxConflits >> nation1 >> mot >> nation2)
+    // {
+    //     osTemp1 << "CONFLIT " << nation1 << " " << nation2 << "\n";
+    // }
 
     // Code de conflits de Alec :
-    // int positionPrecedente = 0;
-    // int positionActuelle = 0;
-    // std::string conflit;
-    // while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
-    //     conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
-    //     positionPrecedente = positionActuelle + 1;
-    //     osTemp1 << "CONFLIT " << conflit << "\n";
-    // }
+    int positionPrecedente = 0;
+    int positionActuelle = 0;
+    std::string conflit;
+    while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
+        conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
+        positionPrecedente = positionActuelle + 1;
+        osTemp1 << "CONFLIT " << conflit << "\n";
+    }
 
     std::ostringstream osTemp2;
     int nombrePlanetesDuChemin = 0;
@@ -378,24 +378,24 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
         vaisseauTrajet.getCapaciteCarburant() << "\n" << "DEPART " << planete1 << "\nARRIVEE " << planete2 << "\n";
 
     // Code de conflits de Ryso :
-    std::istringstream fluxConflits(conflits);
-    std::string nation1;
-    std::string mot;
-    std::string nation2;
-    while (fluxConflits >> nation1 >> mot >> nation2)
-    {
-        osTemp1 << "CONFLIT " << nation1 << " " << nation2 << "\n";
-    }
+    // std::istringstream fluxConflits(conflits);
+    // std::string nation1;
+    // std::string mot;
+    // std::string nation2;
+    // while (fluxConflits >> nation1 >> mot >> nation2)
+    // {
+    //     osTemp1 << "CONFLIT " << nation1 << " " << nation2 << "\n";
+    // }
 
     // Code de conflits de Alec :
-    // int positionPrecedente = 0;
-    // int positionActuelle = 0;
-    // std::string conflit;
-    // while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
-    //     conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
-    //     positionPrecedente = positionActuelle + 1;
-    //     osTemp1 << "CONFLIT " << conflit << "\n";
-    // }
+    int positionPrecedente = 0;
+    int positionActuelle = 0;
+    std::string conflit;
+    while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
+        conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
+        positionPrecedente = positionActuelle + 1;
+        osTemp1 << "CONFLIT " << conflit << "\n";
+    }
 
     std::ostringstream osTemp2;
     int nombrePlanetesDuChemin = 0;
@@ -451,11 +451,9 @@ void PlateauDeJeu::appliquerConflit(const std::string &nation1, const std::strin
 
 void PlateauDeJeu::afficherSecteurs(const std::string &vaisseau, std::fstream &os)
 {
-    // Partie des composantes Connexes et tout... Faudra faire en sorte que la fonction soit faisable plusieurs fois, surement passer par graphe.h.
     const Vaisseau &vaisseauTrajet = trouverVaisseau(vaisseau);
     Vaisseau vaisseauNull = Vaisseau();
-    if (vaisseauTrajet == vaisseauNull)
-    { // voudrait dire que trouverPlanete a pas trouve de planete du bon nom ou que trouverVaisseau a pas trouve de vaisseau du bon nom.
+    if (vaisseauTrajet == vaisseauNull) { // voudrait dire que trouverPlanete a pas trouve de planete du bon nom ou que trouverVaisseau a pas trouve de vaisseau du bon nom.
         std::cout << "Vaisseau inexistant sur le plateau de jeu.\n";
         return;
     }
