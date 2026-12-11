@@ -195,6 +195,10 @@ public:
         // return Arete<Element>(); //Arete d'elements que nous avons defini comme NULL, sensé causer une erreur plus loin.
     }
     bool estArete(const std::optional<Arete<Element>>& areteTraitee) const {
+        if (!areteTraitee.has_value()) {
+            return false;
+        }
+
         for (const ListeChainee<Element>& liste : ListesAdjacence) {
             if (liste.tete->suivant == nullptr)
                 continue;
@@ -223,6 +227,9 @@ public:
         // return false;
     }
     std::optional<Arete<Element>> prochaineArete(const std::optional<Arete<Element>>& areteActuelle) const {
+        if (!areteActuelle.has_value())
+            return std::nullopt;
+
         for (const ListeChainee<Element>& liste : ListesAdjacence) {
             auto* premier = liste.tete->suivant;
             if (premier == nullptr || !(premier->element == areteActuelle.value().element1)) {

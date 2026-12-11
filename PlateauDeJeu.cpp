@@ -131,7 +131,7 @@ bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &
         } //mettre autre part ?
 
         for (std::optional<Arete<Planete>> areteCourante = grapheDePlanetes.premiereArete(planeteRetire);
-            grapheDePlanetes.estArete(areteCourante) && areteCourante.has_value();
+            grapheDePlanetes.estArete(areteCourante);
             areteCourante = grapheDePlanetes.prochaineArete(areteCourante))
         {
             if (!grapheDePlanetes.estMarque(areteCourante.value().element2))
