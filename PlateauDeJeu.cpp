@@ -134,14 +134,12 @@ bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &
             grapheDePlanetes.estArete(areteCourante);
             areteCourante = grapheDePlanetes.prochaineArete(areteCourante))
         {
-            if (vaisseauTrajet.getCapaciteCarburant() < calculerDistance(planeteDepart, planeteRetire)) {
-                continue;
-            }
-
-            if (!grapheDePlanetes.estMarque(areteCourante.value().element2))
-            {
-                grapheDePlanetes.marquerElement(areteCourante.value().element2);
-                file.push(areteCourante.value().element2);
+            if (!(vaisseauTrajet.getCapaciteCarburant() < calculerDistance(planeteRetire, areteCourante.value().element2))) {
+                if (!grapheDePlanetes.estMarque(areteCourante.value().element2))
+                {
+                    grapheDePlanetes.marquerElement(areteCourante.value().element2);
+                    file.push(areteCourante.value().element2);
+                }
             }
         }
         // action(s) de postvisite
