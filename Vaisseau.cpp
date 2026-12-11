@@ -23,5 +23,4 @@ bool Vaisseau::operator==(const Vaisseau& vaisseauComparaison) const {
 
 void Vaisseau::afficherInfos() const {
     std::cout << "Modèle : " << NomModele << "\nCapacite de carburant : " << CapaciteCarburant << "\n";
-    //pas sûr si c'est exactement ça. On a le choix ou c'est imposé ?
 }

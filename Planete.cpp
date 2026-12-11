@@ -45,5 +45,4 @@ bool Planete::operator<(const Planete& planeteComparaison) const {
 void Planete::afficherInfos() const {
     std::cout << "Planète : " << NomPlanete << "\nCoordonnées : " << X.value() << " ; " << Y.value() << "\nPopulation : " << Population
     << "\nNation : " << Nation << "\nPrix de l'essence par unité de distance : " << PrixEssenceParDistance << "\n";
-    //pas sûr si c'est exactement ça. On a le choix ou c'est imposé ?
 }

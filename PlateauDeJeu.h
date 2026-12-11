@@ -28,7 +28,7 @@ class PlateauDeJeu {
     float calculerCout(const Planete& planete1, const Planete& planete2) const;
 public:
     PlateauDeJeu() = default; //je crois, ça dépend des attributs
-    ~PlateauDeJeu(); //ça aussi ça dépend des attributs
+    ~PlateauDeJeu() = default;
     void chargerPlanetes(std::ifstream& is, const std::string& nomFichier);
     void chargerVaisseaux(std::ifstream& is);
     bool existeChemin(const std::string& vaisseau, const std::string& planete1, const std::string& planete2); //j'ai l'impression que pour cette méthode là on pourrait ne pas passer par PlateauDeJeu et donc passer du main à graphe directement.

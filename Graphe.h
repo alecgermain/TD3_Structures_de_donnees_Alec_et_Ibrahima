@@ -6,17 +6,14 @@
 #include <optional>
 
 
-template <typename Element> //dans le contexte de notre travail, les elements vont toujours etre des planetes je crois
+template <typename Element>
 struct NoeudListeChainee {
-    Element element; //faut créer explicitement element (avec le constructeur)
+    Element element;
     NoeudListeChainee *suivant;
-    //on aura surement besoin de juste un des deux constructeurs mais pour l'instant je mets les deux.
     NoeudListeChainee(const Element &infoElement, NoeudListeChainee *noeudSuivant = nullptr) : element(infoElement),
         suivant(noeudSuivant) {}
     NoeudListeChainee(NoeudListeChainee *noeudSuivant = nullptr) : suivant(noeudSuivant) {}
     NoeudListeChainee(const NoeudListeChainee& noeudCopy) = delete; //Eviter la copie des noeuds evite beaucoup de problemes potentiels.
-    //NoeudListeChainee(const NoeudListeChainee&& noeudDeplacement) : element(std::move(noeudDeplacement.element)) {} //faire qqchose pour suivant ? // Cependant pertinent d'implementer un constructeur par deplacement pour pouvoir quand meme stocker des noeuds dans un vecteur avec push_back (push_back doit forcement utiliser un constructeur par copie ou un constructeur par deplacement)
-    //Pas besoin de destructeur ?
 };
 
 template <typename Element> //le template est utilisé de la même manière que dans la structure des noeuds, pour garder l'aspect générique de la structure.
