@@ -2,9 +2,9 @@
 #include "Vaisseau.h"
 
 
-Vaisseau::Vaisseau() : NomModele(""), CapaciteCarburant(0.0), PrixDeLocation(0.0) {}
+Vaisseau::Vaisseau() : NomModele(""), CapaciteCarburant(0.0) {}
 
-Vaisseau::Vaisseau(const std::string& nm, float cc, float pdl) : NomModele(nm), CapaciteCarburant(cc), PrixDeLocation(pdl) {}
+Vaisseau::Vaisseau(const std::string& nm, float cc) : NomModele(nm), CapaciteCarburant(cc) {}
 
 const std::string& Vaisseau::getNomModele() const {
     return NomModele;
@@ -12,10 +12,6 @@ const std::string& Vaisseau::getNomModele() const {
 
 float Vaisseau::getCapaciteCarburant() const {
     return CapaciteCarburant;
-}
-
-float Vaisseau::getPrixDeLocation() const {
-    return PrixDeLocation;
 }
 
 bool Vaisseau::operator==(const Vaisseau& vaisseauComparaison) const {
@@ -26,7 +22,6 @@ bool Vaisseau::operator==(const Vaisseau& vaisseauComparaison) const {
 }
 
 void Vaisseau::afficherInfos() const {
-    std::cout << "Modèle : " << NomModele << "\nCapacite de carburant : " << CapaciteCarburant <<
-        "\nPrix de location : " << PrixDeLocation << "\n";
+    std::cout << "Modèle : " << NomModele << "\nCapacite de carburant : " << CapaciteCarburant << "\n";
     //pas sûr si c'est exactement ça. On a le choix ou c'est imposé ?
 }

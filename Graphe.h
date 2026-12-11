@@ -87,14 +87,6 @@ struct Arete {
     //Est-ce qu'il faut traiter le fait qu'une arete peut etre dans les deux sens et rester la mm arete (element 1 -> element2 est la mm chose que element2 -> element1) et si oui est-ce qu'il faut le faire ici
 };
 
-template <typename Element>
-struct Sommet {
-    Element element;
-    std::optional<Element> precedent;
-    Sommet(const Element& infoElement)
-        : element(infoElement), precedent(std::nullopt) {}
-};
-
 //A mettre dans le README : choix de parcours en profondeur (DFS), car utilisation d'un vecteur pour regrouper les elements marques et dans l'utilisation d'un vecteur, la suppression ou l'ajout a la fin est de complexite constante, alors que l'ajout ou la suppression au debut est de complexite O(n). Evidemment, la recherche en profondeur utilise une pile (Last in first out) alors que la recherche en largeur aurait impliquee l'utilisation d'une file (First in first out). L'utilisation d'une pile permet de remplir le vecteur en O(1) et le vider en O(n), alors que l'utilisation d'une file nous permettrait quand meme de le remplir en O(1), mais de le vider en O(n^2). (A revoir)
 //en fait je crois que liste d'adjacence = plus facile de faire recherche en longueur et matrice d'adjacence = bien pour faire recherche en largeur, alors j'ai l'impression que c mieux de tenter recherche en largeur legit. Aussi en relisant g l'impression que c'est de la bullshit ce que j'ai ecrit en haut. ca a pas rapport nan ?
 template <typename Element>

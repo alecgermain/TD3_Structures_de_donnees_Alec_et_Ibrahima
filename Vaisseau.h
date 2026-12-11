@@ -7,14 +7,12 @@
 class Vaisseau { // à voir si on fait pas une structure à la place d'une classe
     std::string NomModele;
     float CapaciteCarburant;
-    float PrixDeLocation;
 public:
     explicit Vaisseau(); //Vaisseau que l'on defini comme NULL, permet de gérer les cas particuliers. Déclaré explicit pour éviter que le constructeur soit utilisé involontairement quelque part dans le code.
-    Vaisseau(const std::string& nm, float cc, float pdl = 0.0);
+    Vaisseau(const std::string& nm, float cc);
     ~Vaisseau() = default; // en fait je pense pas qu'il faudra modifier le destructeur de base
     const std::string& getNomModele() const;
     float getCapaciteCarburant() const;
-    float getPrixDeLocation() const;
     bool operator==(const Vaisseau& vaisseauComparaison) const;
     void afficherInfos() const; //pourrait aussi etre un string qui est retourné
 };
