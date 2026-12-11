@@ -112,7 +112,6 @@ bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &
     std::queue<Planete> file; // file d'element ou de pointeur vers des elements ? a determiner
     file.push(planeteDepart);
     grapheDePlanetes.marquerElement(planeteDepart);
-    bool continuer = false;
     while (!file.empty())
     {
         Planete planeteRetire = file.front(); // pas sur du &
@@ -124,15 +123,9 @@ bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &
         //     }
         //     //planetesAccessibles.push_back(&planeteRetire);
         // }
-        for (Planete* ptrPlanete : planetesAccessibles)
-        if (vaisseauTrajet.getCapaciteCarburant() < calculerDistance(*ptrPlanete, planeteRetire)) {
-            continuer = true;
-        }
-        if (continuer) {
-            continuer = false;
-            continue;
-        }
-        planetesAccessibles.push_back(&planeteRetire);
+        // if (vaisseauTrajet.getCapaciteCarburant() < calculerDistance(planeteDepart, planeteRetire)) {
+        //     continue;
+        // }
         if (planeteRetire == planeteArrivee) {
             return true;
         } //mettre autre part ?
@@ -141,6 +134,10 @@ bool PlateauDeJeu::existeChemin(const std::string &vaisseau, const std::string &
             grapheDePlanetes.estArete(areteCourante);
             areteCourante = grapheDePlanetes.prochaineArete(areteCourante))
         {
+            if (vaisseauTrajet.getCapaciteCarburant() < calculerDistance(planeteDepart, planeteRetire)) {
+                continue;
+            }
+
             if (!grapheDePlanetes.estMarque(areteCourante.value().element2))
             {
                 grapheDePlanetes.marquerElement(areteCourante.value().element2);
