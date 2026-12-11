@@ -68,9 +68,7 @@ void PlateauDeJeu::chargerPlanetes(std::ifstream &is, const std::string& nomFich
         int p; /*Pour les noms suis pas sur cest a voir */
         std::string n;
         double pe;
-
         fluxLigne >> np >> x >> y >> p >> n >> pe;
-
         Planete nouvelleplanete(np, x, y, p, n, pe);
         this->ajouterPlanete(nouvelleplanete);
     }
@@ -86,14 +84,8 @@ void PlateauDeJeu::chargerVaisseaux(std::ifstream &is)
         std::istringstream fluxLigne(ligne);
         std::string nomModele;
         float capaciteCarburant;
-        float prix_de_location =0.0;
-        fluxLigne >> nomModele >> capaciteCarburant   ;
-        if (fluxLigne >> prix_de_location)
-        {
-           
-        }
-        
-        Vaisseau nouveauVaisseau(nomModele, capaciteCarburant, prix_de_location);
+        fluxLigne >> nomModele >> capaciteCarburant;
+        Vaisseau nouveauVaisseau(nomModele, capaciteCarburant);
         this->ajouterVaisseau(nouveauVaisseau);
     }
 }
