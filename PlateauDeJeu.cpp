@@ -237,24 +237,23 @@ void PlateauDeJeu::afficherCheminPlusCourt(const std::string &vaisseau, const st
         vaisseauTrajet.getCapaciteCarburant() << "\n" << "DEPART " << planete1 << "\nARRIVEE " << planete2 << "\n";
 
     // Code de conflits de Ryso :
-    // std::istringstream fluxConflits(conflits);
-    // std::string nation1;
-    // std::string mot;
-    // std::string nation2;
-    // while (fluxConflits >> nation1 >> mot >> nation2)
-    // {
-    //     osTemp1 << "CONFLIT " << nation1 << " " << nation2 << "\n";
-    // }
+    std::istringstream fluxConflits(conflits);
+    std::string nation1;
+    std::string nation2;
+    while (fluxConflits >> nation1 >> nation2)
+    {
+        osTemp1 << "CONFLIT " << nation1 << " " << nation2 << "\n";
+    }
 
     // Code de conflits de Alec :
-    int positionPrecedente = 0;
-    int positionActuelle = 0;
-    std::string conflit;
-    while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
-        conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
-        positionPrecedente = positionActuelle + 1;
-        osTemp1 << "CONFLIT " << conflit << "\n";
-    }
+    // int positionPrecedente = 0;
+    // int positionActuelle = 0;
+    // std::string conflit;
+    // while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
+    //     conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
+    //     positionPrecedente = positionActuelle + 1;
+    //     osTemp1 << "CONFLIT " << conflit << "\n";
+    // }
 
     std::ostringstream osTemp2;
     int nombrePlanetesDuChemin = 0;
@@ -378,24 +377,23 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
         vaisseauTrajet.getCapaciteCarburant() << "\n" << "DEPART " << planete1 << "\nARRIVEE " << planete2 << "\n";
 
     // Code de conflits de Ryso :
-    // std::istringstream fluxConflits(conflits);
-    // std::string nation1;
-    // std::string mot;
-    // std::string nation2;
-    // while (fluxConflits >> nation1 >> mot >> nation2)
-    // {
-    //     osTemp1 << "CONFLIT " << nation1 << " " << nation2 << "\n";
-    // }
+    std::istringstream fluxConflits(conflits);
+    std::string nation1;
+    std::string nation2;
+    while (fluxConflits >> nation1 >> nation2)
+    {
+        osTemp1 << "CONFLIT " << nation1 << " " << nation2 << "\n";
+    }
 
     // Code de conflits de Alec :
-    int positionPrecedente = 0;
-    int positionActuelle = 0;
-    std::string conflit;
-    while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
-        conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
-        positionPrecedente = positionActuelle + 1;
-        osTemp1 << "CONFLIT " << conflit << "\n";
-    }
+    // int positionPrecedente = 0;
+    // int positionActuelle = 0;
+    // std::string conflit;
+    // while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
+    //     conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
+    //     positionPrecedente = positionActuelle + 1;
+    //     osTemp1 << "CONFLIT " << conflit << "\n";
+    // }
 
     std::ostringstream osTemp2;
     int nombrePlanetesDuChemin = 0;
@@ -413,10 +411,12 @@ void PlateauDeJeu::afficherCheminMoinsDispendieux(const std::string &vaisseau, c
         nombrePlanetesDuChemin++;
         listeOptimisee.courant = listeOptimisee.courant->suivant;
     }
+
     osTemp1 << "CHEMIN " << nombrePlanetesDuChemin << "\n" << osTemp2.str() << "TOTAL " << distanceTotale << " " <<
         coutTotal << " " << nombrePlanetesDuChemin - 2 << "\n";
-    os << osTemp1.str();
-    std::cout << osTemp1.str();
+
+    os << osTemp1.str(); //affiche dans le fichier
+    std::cout << osTemp1.str(); //affiche dans la console
 }
 
 void PlateauDeJeu::appliquerConflit(const std::string &nation1, const std::string &nation2)
@@ -458,9 +458,8 @@ void PlateauDeJeu::afficherSecteurs(const std::string &vaisseau, std::fstream &o
         return;
     }
     grapheDePlanetes.enleverMarques();
-    std::vector<Graphe<Planete>> secteurs; //chaque secteur est un sous-graphe, c'est a dire un graphe qui est une sous-partie du gros graphe
-    std::queue<Planete> file; //file d'element ou de pointeur vers des elements ? a determiner
-    //const Planete& planeteDepart = planetes[0]; //Ce n'est pas forcement important par quelle planete on commence, on va commencer par la premiere du vecteur planetes.
+    std::vector<Graphe<Planete>> secteurs; //chaque secteur est un sous-graphe, c'est-à-dire un graphe qui est une sous-partie du gros graphe
+    std::queue<Planete> file;
     std::ostringstream osTemp1;
     std::ostringstream osTemp2;
     int nombreSecteurs = 0;
@@ -472,38 +471,30 @@ void PlateauDeJeu::afficherSecteurs(const std::string &vaisseau, std::fstream &o
             file.push(planeteTraitee);
             grapheDePlanetes.marquerElement(planeteTraitee);
             while (!file.empty()) {
-                Planete planeteDepart = file.front(); //pas sur du const et du &
+                Planete planeteDepart = file.front();
                 file.pop();
-                // debut action(s) de previsite
-                //verifier si file.front() a un conflit existant avec une planete qui est deja dans le secteur. Si oui, grapheDuSecteur.nouveauConflit()...
-                int positionPrecedente = 0;
-                int positionActuelle = 0;
-                // while ((positionActuelle = conflits.find(planeteDepart.getNation(), positionPrecedente)) != std::string::npos) {
                 std::istringstream fluxConflits(conflits);
                 std::string nation1;
                 std::string mot;
                 std::string nation2;
-                while (fluxConflits >> nation1 >> mot >> nation2)
+                while (fluxConflits >> nation1 >> nation2)
                 {
                     if (nation1 == planeteDepart.getNation()) {
-                        for (int j = 0; j < grapheDuSecteur.getListesAdjacence().size(); j++) // for (const Planete& planeteDuSecteur : grapheDuSecteur.getListesAdjacence())
+                        for (int j = 0; j < grapheDuSecteur.getListesAdjacence().size(); j++)
                             if (grapheDuSecteur.getListesAdjacence()[j].tete->suivant->element.getNation() == nation2) {
                                 grapheDuSecteur.nouveauConflit(planeteDepart,
                                     grapheDuSecteur.getListesAdjacence()[j].tete->suivant->element);
                             }
                     }
                     if (nation2 == planeteTraitee.getNation()) {
-                        for (int j = 0; j < grapheDuSecteur.getListesAdjacence().size(); j++) // for (const Planete& planeteDuSecteur : grapheDuSecteur.getListesAdjacence())
+                        for (int j = 0; j < grapheDuSecteur.getListesAdjacence().size(); j++)
                             if (grapheDuSecteur.getListesAdjacence()[j].tete->suivant->element.getNation() == nation1) {
                                 grapheDuSecteur.nouveauConflit(planeteDepart,
                                     grapheDuSecteur.getListesAdjacence()[j].tete->suivant->element);
                             }
                     }
                 }
-                    // for (int j = 0; j < grapheDuSecteur.getListesAdjacence().size(); j++) // for (const Planete& planeteDuSecteur : grapheDuSecteur.getListesAdjacence())
-                    //     if (grapheDuSecteur.getListesAdjacence()[j].tete->suivant->element.getNation() == planeteDepart)
                 grapheDuSecteur.ajouterElement(planeteDepart);
-                // fin action(s) de previsite
                 for (std::optional<Arete<Planete>> areteCourante = grapheDePlanetes.premiereArete(planeteDepart);
                     grapheDePlanetes.estArete(areteCourante); areteCourante = grapheDePlanetes.prochaineArete(areteCourante)) {
                         if (!grapheDePlanetes.estMarque(areteCourante.value().element2) && vaisseauTrajet.getCapaciteCarburant() >=
@@ -512,11 +503,7 @@ void PlateauDeJeu::afficherSecteurs(const std::string &vaisseau, std::fstream &o
                             file.push(areteCourante.value().element2);
                         }
                     }
-                // debut action(s) de postvisite
-
-                //fin action(s) de postvisite
             }
-            //afficher avec un std::cout et faire l'ecriture dans le fichier si il y a un fichier
             osTemp1 << "SECTEUR " << grapheDuSecteur.compterElements() << " ";
             for (int j = 0; j < grapheDuSecteur.compterElements(); j++) {
                 osTemp1 << grapheDuSecteur.getListesAdjacence()[j].tete->suivant->element.getNomPlanete() << " ";
@@ -549,11 +536,6 @@ void PlateauDeJeu::afficherSecteurs(const std::string &vaisseau, std::fstream &o
 
     os << osTemp2.str() << osTemp1.str(); //affiche dans le fichier
     std::cout << osTemp2.str() << osTemp1.str(); //affiche dans la console
-
-    // J'IMAGINE QU'IL FAUT FAIRE QQCHOSE POUR QUE CA AFFICHE AVEC carte.py
-
-// POUR ?2 ET ?3 : os << "PLANETES " << /*nom du fichier chargé de base + \n <<*/ "VAISSEAU " << vaisseauTrajet.getNomModele() << " " << vaisseauTrajet.getCapaciteCarburant() << "\nDEPART " << ;
-// AUSSI VA FALLOIR MODIFIER LA METHODE DES NATIONS PCQ JE VIENS DE REALISER QU'UNE NATION PEUT ETRE SUR PLUSIEURS PLANETES
 }
 
 void PlateauDeJeu::afficherPlanetesVaisseauxConflits() const
