@@ -309,6 +309,9 @@ public:
     // }
     void nouveauConflit(const Element& element1, const Element& element2) /*const*/{ //verifier si on peut vrm mettre const quand on modifie pas le vecteur de liste d'adjacence mais on modifie l'interieur des elements du vecteur de listes d'adjacence
         for (ListeChainee<Element>& liste : ListesAdjacence) {
+            if (liste.tete->suivant == nullptr) {
+                continue;
+            }
             const Element& sommet = liste.tete->suivant->element;
             if (sommet == element1) liste.supprimerElement(element2);
             else if (sommet == element2) liste.supprimerElement(element1);

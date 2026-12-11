@@ -473,9 +473,17 @@ void PlateauDeJeu::afficherSecteurs(const std::string &vaisseau, std::fstream &o
             while (!file.empty()) {
                 Planete planeteDepart = file.front();
                 file.pop();
+                grapheDuSecteur.ajouterElement(planeteDepart);
+                for (std::optional<Arete<Planete>> areteCourante = grapheDePlanetes.premiereArete(planeteDepart);
+                    grapheDePlanetes.estArete(areteCourante); areteCourante = grapheDePlanetes.prochaineArete(areteCourante)) {
+                        if (!grapheDePlanetes.estMarque(areteCourante.value().element2) && vaisseauTrajet.getCapaciteCarburant() >=
+                                calculerDistance(areteCourante.value().element1, areteCourante.value().element2)) {
+                            grapheDePlanetes.marquerElement(areteCourante.value().element2);
+                            file.push(areteCourante.value().element2);
+                        }
+                    }
                 std::istringstream fluxConflits(conflits);
                 std::string nation1;
-                std::string mot;
                 std::string nation2;
                 while (fluxConflits >> nation1 >> nation2)
                 {
@@ -486,7 +494,7 @@ void PlateauDeJeu::afficherSecteurs(const std::string &vaisseau, std::fstream &o
                                     grapheDuSecteur.getListesAdjacence()[j].tete->suivant->element);
                             }
                     }
-                    if (nation2 == planeteTraitee.getNation()) {
+                    if (nation2 == planeteDepart.getNation()) {
                         for (int j = 0; j < grapheDuSecteur.getListesAdjacence().size(); j++)
                             if (grapheDuSecteur.getListesAdjacence()[j].tete->suivant->element.getNation() == nation1) {
                                 grapheDuSecteur.nouveauConflit(planeteDepart,
@@ -494,15 +502,6 @@ void PlateauDeJeu::afficherSecteurs(const std::string &vaisseau, std::fstream &o
                             }
                     }
                 }
-                grapheDuSecteur.ajouterElement(planeteDepart);
-                for (std::optional<Arete<Planete>> areteCourante = grapheDePlanetes.premiereArete(planeteDepart);
-                    grapheDePlanetes.estArete(areteCourante); areteCourante = grapheDePlanetes.prochaineArete(areteCourante)) {
-                        if (!grapheDePlanetes.estMarque(areteCourante.value().element2) && vaisseauTrajet.getCapaciteCarburant() >=
-                                calculerDistance(areteCourante.value().element1, areteCourante.value().element2)) {
-                            grapheDePlanetes.marquerElement(areteCourante.value().element2);
-                            file.push(areteCourante.value().element2);
-                        }
-                    }
             }
             osTemp1 << "SECTEUR " << grapheDuSecteur.compterElements() << " ";
             for (int j = 0; j < grapheDuSecteur.compterElements(); j++) {
@@ -515,24 +514,23 @@ void PlateauDeJeu::afficherSecteurs(const std::string &vaisseau, std::fstream &o
         vaisseauTrajet.getNomModele() << " " << vaisseauTrajet.getCapaciteCarburant() << "\n";
 
     // Code de conflits de Ryso :
-    // std::istringstream fluxConflits(conflits);
-    // std::string nation1;
-    // std::string mot;
-    // std::string nation2;
-    // while (fluxConflits >> nation1 >> mot >> nation2)
-    // {
-    //     osTemp2 << "CONFLIT " << nation1 << " " << nation2 << "\n";
-    // }
+    std::istringstream fluxConflits(conflits);
+    std::string nation1;
+    std::string nation2;
+    while (fluxConflits >> nation1 >> nation2)
+    {
+        osTemp2 << "CONFLIT " << nation1 << " " << nation2 << "\n";
+    }
 
     // Code de conflits de Alec :
-    int positionPrecedente = 0;
-    int positionActuelle;
-    std::string conflit;
-    while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
-        conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
-        positionPrecedente = positionActuelle + 1;
-        osTemp2 << "CONFLIT " << conflit << "\n";
-    }
+    // int positionPrecedente = 0;
+    // int positionActuelle;
+    // std::string conflit;
+    // while ((positionActuelle = conflits.find("\n",positionPrecedente) != std::string::npos)) { //std::string::npos est une constante qui donne false si l'on cherche une chaine de caractere invalide. Ici, en l'occurence, ca va retourner false si le find ne trouve pas de "\n". Demandé a l'ia pour cette ligne-la.
+    //     conflit = conflits.substr(positionPrecedente, positionActuelle - positionPrecedente);
+    //     positionPrecedente = positionActuelle + 1;
+    //     osTemp2 << "CONFLIT " << conflit << "\n";
+    // }
 
     os << osTemp2.str() << osTemp1.str(); //affiche dans le fichier
     std::cout << osTemp2.str() << osTemp1.str(); //affiche dans la console
